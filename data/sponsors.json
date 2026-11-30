@@ -1,106 +1,35 @@
 {
-  "_doc": "Content for sponsor.html. 'confirmed' lists only confirmed sponsors: {name, kind ('financial' | 'in-kind' | 'mentorship'), url (may include the sponsor's own tracking parameters), logo (path under assets/img/sponsors/ or null), note}. Prospects, outreach status, and budget targets never belong in this file. 'whereItGoes' answers what contributions are used for (no amounts); 'bigCompanies.partnerNote' is the hardware-partner paragraph.",
-  "headline": "Help students build humanoid robots from the ground up.",
-  "lede": "Metal2Humanoid is a proposed non-credit MIT IAP 2027 course in which 20 students, in six teams, each build an actuator, assemble and commission a custom humanoid, develop robot skills, and present both the Berkeley Humanoid Lite and the Metal2Humanoid at a public showcase on January 29, 2027. The course requests no departmental funding: the organizing team is arranging hardware and materials through sponsors and parts donors, and the robot design and course materials are released openly.",
-  "whatSupportProvides": {
-    "title": "What support makes possible",
-    "items": [
-      {
-        "title": "20 student-built actuators",
-        "text": "An individual actuator kit for every student (motor, cycloidal gearbox parts, bearings, encoder, motor controller, wiring), kept afterwards as reusable teaching modules."
-      },
-      {
-        "title": "Two humanoid platforms",
-        "text": "A Berkeley Humanoid Lite that walks on student-built actuators in Week 1, and the Metal2Humanoid, a larger custom humanoid (provisionally 26 actuators) assembled by the teams in Week 2."
-      },
-      {
-        "title": "A public showcase and open materials",
-        "text": "Demonstrations of both robots on January 29 with an invited audience, plus openly released design files, lab guides, and notebooks that other groups can repeat."
-      }
-    ]
-  },
+  "headline": "Support student robot builds",
+  "lede": "Metal2Humanoid is an independent robotics course developed by its instructors and members of the Homebrew Robotics Network. For the January 2027 MIT IAP offering, we’re seeking hardware, workshop access, and funding for 20 students to build and test actuators.",
+  "contactPrompt": "Tell us which parts, equipment, funds, or engineering time you can offer, and when they would be available.",
   "needs": {
-    "title": "What we need",
-    "intro": "In-kind hardware is the most useful form of support: actuators and motors above all, then compute, printers and fabrication, tools and test equipment. Financial support covers what in-kind contributions do not, such as kit preparation, consumables, spares, and shipping. Quantities below follow the current course plan and are confirmed once the designs are frozen.",
+    "title": "What the January session needs",
+    "intro": "Our first priority is one actuator kit per student and spares for the shared benches. The team will confirm specifications, quantities, and delivery dates before accepting parts.",
     "items": [
       {
-        "title": "Actuators, motors, encoders, and sensors",
-        "text": "Actuators or motor-plus-gearbox modules for 20 individual student kits and for the Metal2Humanoid's provisional 26 joints, plus 10–20% spares of failure-prone parts; magnetic encoders, IMUs, and sensors."
+        "title": "Actuator components and electronics",
+        "text": "Motors, motor controllers, encoders, bearings, transmission components, connectors, and wiring go into individual kits. Sensors, power distribution, and onboard compute support the shared humanoid."
       },
       {
-        "title": "Batteries, electronics, compute, and motor controllers",
-        "text": "Battery packs and management, power distribution, motor controller boards, CAN interfaces, on-board compute, and shared GPU or cloud compute for simulation and policy training."
+        "title": "Fabrication and testing",
+        "text": "Printing and machining time turn designs into parts. Bench power supplies, meters, protected test stations, and robot support fixtures let teams check their assemblies."
       },
       {
-        "title": "Fabrication, machining, printing, and materials",
-        "text": "3D printing capacity and filament, laser-cut or machined structural and interface parts, fasteners, bearings, and stock for 20 actuator kits and the humanoid structure."
+        "title": "Funding and shared compute",
+        "text": "Funds can cover kit preparation, consumables, replacement parts, and shipping. Shared compute lets students compare robot policies in simulation."
       },
       {
-        "title": "Tools, test equipment, spare parts, and consumables",
-        "text": "Six team workstations, four to eight protected actuator testing stations, bench power supplies, multimeters, soldering stations, hand tools, robot support fixtures, cabling, and connectors."
-      },
-      {
-        "title": "Financial support",
-        "text": "Funds for components, kit preparation, and replacement parts, used where in-kind contributions do not cover a need."
-      },
-      {
-        "title": "Technical mentorship and engineering support",
-        "text": "Review of designs and lab procedures, help with motor control and firmware, and occasional guest participation in labs."
+        "title": "Engineering time and guest lectures",
+        "text": "Engineers can review designs, mentor a build, or bring a real robotics application to the final week’s guest lectures. Include the problem, the test you ran, and what happened."
       }
     ]
   },
-  "benefits": {
-    "title": "What sponsors receive",
-    "intro": "We keep recognition straightforward and tied to real use of what you provide.",
-    "items": [
-      "Recognition on this website, in the course materials, and at the public showcase on January 29, 2027.",
-      "Credited hardware demonstrations and build updates that show your components in use, on student-built actuators and on both humanoids.",
-      "Invitations to the showcase and opportunities to engage with student and independent robotics builders.",
-      "Practical feedback from hands-on use of your products by 20 students over four weeks.",
-      "Participation in a growing open robotics education community, with the design and materials released openly."
-    ]
-  },
-  "bigCompanies": {
-    "title": "How Big Companies Fit In",
-    "intro": "Open robotics education and the companies that make robotics hardware need each other. The relationship works best when each side contributes what it is good at.",
-    "companies": {
-      "title": "Companies contribute",
-      "items": [
-        "Components and development kits",
-        "Manufacturing and design-for-manufacturing expertise",
-        "Tools, test equipment, and compute",
-        "Engineering time and resources"
-      ]
-    },
-    "community": {
-      "title": "The community contributes",
-      "items": [
-        "Experimentation with those technologies in real builds",
-        "Open documentation that others can follow",
-        "Honest, practical feedback from hands-on use",
-        "People who learn to build with those technologies"
-      ]
-    },
-    "partnerNote": "For an actuator or motor manufacturer, the partnership can go further: the Metal2Humanoid's actuator selection is being finalized now, before the design freeze, so a partner's actuators can be designed in from the start, with published assembly guides, test data, student builds that use them, and direct feedback from a cohort learning on your hardware."
+  "januaryWork": "Every actuator that meets the course specification will be used. Students test their designs in Week 1, then work in teams to assemble the shared humanoid and investigate motion and learned skills. On January 29 each team will show a result from hardware or simulation and submit an annotated recording with a supporting notebook or log.",
+  "recognition": {
+    "title": "How we credit support",
+    "text": "With your permission, we’ll name your organization alongside its contribution. A build update can show where a component was used and what students measured. We welcome sponsors at Demo Day and can share practical feedback from the teams."
   },
   "confirmed": [],
-  "confirmedTitle": "Current sponsors",
-  "noSponsorsNote": "No sponsors are listed yet. Confirmed supporters will be recognized here with their permission.",
-  "facultyNote": "Faculty sponsorship of the IAP proposal (Tomás Lozano-Pérez, MIT EECS) is an academic role and is separate from the financial and in-kind support described on this page.",
-  "contact": {
-    "title": "Get in touch",
-    "text": "Tell us what you can offer and any requirements your organization has for recognition, reporting, or shipping. We will reply with specifics about where it would be used.",
-    "buttonLabel": "Email the course team"
-  },
-  "whereItGoes": {
-    "title": "Where support goes",
-    "intro": "The current course plan calls for three hardware kits and shared teaching equipment. Final quantities are confirmed against the frozen designs.",
-    "items": [
-      "Kit A, individual actuators: 20 kits with motor, cycloidal gearbox components, bearings, spacers and shafts, housing and fasteners, encoder, motor controller, wiring, a parts tray, and an assembly guide, plus 10–20% spares of failure-prone parts.",
-      "Kit B, Berkeley Humanoid Lite demonstration: prepared BHL-compatible structures that reuse student-built actuators, controller and communication interfaces, power supply, sensors, a walking support fixture, and a validated gait controller.",
-      "Kit C, the Metal2Humanoid: provisionally 26 installed actuators (six hip, two waist, two neck, six in the legs, ten in the arms) with three to six spares, prefabricated structural parts, central electronics, power distribution, compute, sensors, and a support fixture.",
-      "Shared teaching equipment: six team workstations, 20 assembly trays, four to eight testing stations, tools, soldering and electrical test equipment, 3D printers and workshop supplies, safety fixtures, and shared GPU or compute for simulation.",
-      "Documentation and open release of the robot design, lab guides, and course materials."
-    ]
-  }
+  "noSponsorsNote": "Confirmed supporters will be listed here with their permission.",
+  "facultyNote": "Tomás Lozano-Pérez is the faculty sponsor for MIT IAP 2027."
 }

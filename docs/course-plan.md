@@ -1,612 +1,104 @@
-# Metal2Humanoid — MIT IAP 2027 Course Plan
+# Metal2Humanoid · MIT IAP 2027 course plan
 
-January 4–29, 2027 | 20 students | 6 teams of 2–4
+**Jan 4–29, 2027 · In-person**
 
-Format: 12 integrated lecture-lab sessions over four weeks, tentatively Tuesday, Thursday, and Friday. Sessions are approximately 3 hours, with additional supervised lab time as needed.
+Hands-on course covering actuator design, humanoid robots, simulation, and policy training. Each student builds and tests an actuator. Students then work in teams to assemble a shared humanoid, develop robot skills, and present their results on Demo Day.
 
-Location: One primary robotics lab for instruction and hands-on work, plus a larger venue for the final showcase.
+The course is for current MIT undergraduate and graduate students with basic programming experience. The notebooks use Python. Beginners in hardware, controls, and machine learning are welcome.
 
-## Course Goals
+## When we meet
 
-Students will learn humanoid robotics by building actuators, assembling a humanoid, and developing robot skills.
+| Dates | Meeting times |
+| --- | --- |
+| January 4–8 | Monday through Friday, 1–4 pm. Orientation on Monday, January 4 is mandatory. Attendance is expected at the Wednesday and Thursday open labs. |
+| January 12–28 | Tuesday and Thursday lectures, 1–2:30 pm. Friday labs on January 15 and 22, 1–4 pm. |
+| January 29 | Friday, Lab 4 and Demo Day. |
+| January 9 and 23 | Optional Saturday events. |
 
-By the end of the course, students will:
+**30 hours & Demo Day.** The course includes nine lectures and four Friday labs. The weekday meetings before Demo Day account for 15, 6, 6, and 3 hours across the four weeks.
 
-1. Individually assemble, calibrate, and test a functional actuator.
-2. Demonstrate coordinated actuator control through a prepared BHL by the end of Week 1.
-3. Assemble and commission the full Metal2Humanoid, targeting walking by the end of Week 2.
-4. Develop and evaluate locomotion, manipulation, and other robot skills.
-5. Integrate learned and programmed skills into coordinated robot behaviors.
-6. Present their work at a public final showcase featuring both humanoid platforms.
+## What each team takes from one week into the next
 
-The course will use Berkeley Humanoid Lite (BHL) as the actuator and introductory robotics platform, progressing to a larger custom Metal2Humanoid.
-
-## Course Organization
-
-### Teams
-
-- 6 teams of 2–4 students.
-- Every student completes an individual actuator assembly.
-- Teams share responsibility for humanoid assembly, software development, and testing.
-- Team responsibilities may change as the course progresses.
-
-### Session Structure
-
-Each approximately 3-hour session combines:
-
-- 20–40 minutes of lecture and demonstrations.
-- 90–120 minutes of guided hands-on work.
-- Remaining time for testing, debugging, and discussion.
-
-All sessions take place in the same lab. Additional open lab time may be scheduled for assembly, testing, and integration.
+| Week | Result |
+| --- | --- |
+| 1 · Actuator design | An individual actuator and a record of its specification checks and measured design changes. |
+| 2 · Humanoid assembly | A physically integrated Metal2Humanoid is the goal. Teams can carry forward a documented subsystem test if integration takes longer. |
+| 3 · Robot skills | A skill tested in simulation or on available hardware and a first recorded demo with its supporting notebook or log. |
+| 4 · Demo Day | An annotated recording of the team’s result, linked to the evidence behind it. |
 
 ---
 
-# Week 1 — EARTH: Motors, Gearboxes & Actuators
+## Week 1 · Actuator design hackathon
 
-Goal: Every student builds an actuator. The class demonstrates coordinated walking motion using student-built actuators.
+**What changes when you change the actuator design?** Each student starts with the same course actuator specification and chooses one or more improvements to investigate. Every finished actuator that meets the shared specification will be used in the humanoid build, regardless of its contest result. Students record the common test results alongside the measurements for their own design choices.
 
-### Session 1 — Tuesday, January 5
+| Date | Activity |
+| --- | --- |
+| Mon, Jan 4 | **1–4 pm.** Mandatory orientation and Lecture 1. Explore the hardware, trace the path from joint command to encoder reading, and form teams. Metal2Actuator hackathon begins. |
+| Tue, Jan 5 | **1–2 pm.** Lecture 2, motors and actuators. **2–4 pm.** The Metal2Actuator hackathon continues. Students choose a design change and predict its effect. |
+| Wed, Jan 6 | **1–4 pm.** Open lab. Build and inspect variants, then test them against the shared specification. |
+| Thu, Jan 7 | **1–2 pm.** Lecture 3, actuators and humanoids. **2–4 pm.** Open lab. Check how the units mount and respond on the prepared mechanism. |
+| Fri, Jan 8 | **1–4 pm.** Final day of hackathon. Actuators tested to meet spec go into the humanoid build. Lab 1 covers system identification and handoff. Record each unit’s test results. Use one measured response to predict another. |
+| Sat, Jan 9 | **Optional.** Hackathon results, celebration, and office hours. Staff and volunteers demonstrate coordinated motion with student-built actuators on the prepared mechanism. |
 
-Motor Fundamentals & Actuator Architecture
+### From a bench trace to the next builder
 
-Topics:
+For example, a student changing the actuator’s response can give a reference unit and the variant the same command under the same load. How long does each take to reach half its final angle? The Friday handoff identifies the unit, its zero and positive direction, specification results, and evidence for each attempted improvement. A labeled command and response trace lets another builder interpret the result.
 
-- BLDC motors, torque, speed, current, and power.
-- Motor drivers and electrical safety.
-- Actuator design and mechanical interfaces.
-- Introduction to BHL actuators.
+### Which hardware?
 
-Lab:
-
-- Inspect actuator components.
-- Explore motor characteristics.
-- Run a Python motor-modeling notebook.
-- Begin individual actuator assembly.
-
-Assignment: Model a motor and plot its torque-speed curve.
-
-### Session 2 — Thursday, January 7
-
-Gearboxes, Encoders & Feedback Control
-
-Topics:
-
-- Cycloidal gearboxes.
-- Bearings, shafts, and mechanical tolerances.
-- Encoders and position sensing.
-- PID control and calibration.
-
-Lab:
-
-- Complete individual actuator assembly.
-- Install prepared electronics and wiring.
-- Inspect mechanical alignment.
-- Calibrate and test actuators.
-- Implement basic position control.
-
-Instructor preparation:
-
-- Fabricate all mechanical parts beforehand.
-- Preflash controllers.
-- Pre-solder components where appropriate.
-- Prepare shared testing stations and replacement parts.
-
-### Session 3 — Friday, January 8
-
-Actuator Control & Walking Demonstration
-
-Topics:
-
-- Coordinated joint motion.
-- Trajectory generation.
-- Joint synchronization.
-- Basic gait patterns.
-
-Lab:
-
-- Complete any remaining actuator testing.
-- Integrate selected student-built actuators into a prepared BHL-like walking mechanism.
-- Execute coordinated joint trajectories.
-- Demonstrate walking motion.
-- Measure actuator performance.
-
-Week 1 milestone:
-
-- 20 student-built actuators.
-- One walking demonstration using student-built actuators.
-
-The demonstration hardware and walking controller must be validated before IAP.
+The course team is choosing between a Berkeley Humanoid Lite–based chassis and starting directly on Metal2Humanoid. Both routes use the course actuator, which has its own design, specification, and assembly instructions. Berkeley’s published model also provides a reference for simulation. Staff verify the course actuator’s mounting, sensing, and control interfaces on the chosen chassis before the hardware hackathon.
 
 ---
 
-# Week 2 — WATER: Kinematics, Dynamics & Humanoid Assembly
+## Week 2 · Humanoid assembly
 
-Goal: Assemble and commission the full Metal2Humanoid, targeting walking by Friday. Remaining walking validation may extend into Week 3.
+**Where will the foot land?** The teams work on the left leg, right leg, left arm, right arm, torso, and integration. They use the Week 1 test records to relate individual joint motion to the motion of an assembled limb.
 
-### Session 4 — Tuesday, January 12
+| Date | Activity |
+| --- | --- |
+| Tue, Jan 12 | **1–2:30 pm.** Lecture 4, simulation and motion. Replay measured joint motion in a model and check its units, zero, and direction. |
+| Thu, Jan 14 | **1–2:30 pm.** Lecture 5, kinematics. Predict the position of a limb tip from joint angles and explore the inverse problem. |
+| Fri, Jan 15 | **1–4 pm.** Lab 2, custom humanoid integration. Bring the physical subsystems together and compare measured limb motion with a prediction. |
 
-Robot Modeling, Kinematics & Assembly
+Monday, January 11 and Wednesday, January 13 are breaks. If the class started on Metal2Humanoid in Week 1, the teams continue that build. If it started on a Berkeley-based chassis, the teams apply the interface checks to the custom humanoid. If the full assembly needs more time, each team records what its subsystem did, the evidence, and the remaining interface issue. A completed walking test is a separate result.
 
-Topics:
+## Week 3 · Robot learning and skills
 
-- Degrees of freedom and joint configurations.
-- Forward and inverse kinematics.
-- Coordinate frames.
-- URDF and robot modeling.
-- Humanoid mechanical architecture.
+**How do we know a policy improved?** Compare a supplied policy with a modified one from the same starting conditions. Count successes over the same set of trials. A team can learn as much from the first turn a robot misses as from a string of successful runs.
 
-Lab:
+| Date | Activity |
+| --- | --- |
+| Tue, Jan 19 | **1–2:30 pm.** Lecture 6, robot learning. Run a supplied policy and examine how a change in training affects its performance. |
+| Thu, Jan 21 | **1–2:30 pm.** Lecture 7, Sim2Sim2Real: Moving a skill from simulation to hardware. Compare behavior in simulation with the available hardware evidence. |
+| Fri, Jan 22 | **1–4 pm.** Lab 3. Train and test robot skills in teams. Capture a first Demo Day backup, identify the hardware or simulation used, and attach a supporting notebook or log. |
+| Sat, Jan 23 | **Optional.** Office hours. |
 
-- Explore the robot simulation and URDF.
-- Begin assembly of assigned humanoid subsystems.
-- Install actuators, brackets, and links.
-- Inspect mechanical alignment and joint limits.
-- Compare physical assemblies with CAD models.
-
-Six-team assembly structure:
-
-- Team 1: Left leg.
-- Team 2: Right leg.
-- Team 3: Left arm.
-- Team 4: Right arm.
-- Team 5: Torso and central mechanical assembly.
-- Team 6: System integration, electronics, and bring-up.
-
-Team 6 coordinates electrical interfaces, joint identification, subsystem testing, and integration with the other five teams.
-
-Assignment: Implement forward/inverse kinematics and basic end-effector motion.
-
-### Session 5 — Thursday, January 14
-
-Dynamics, Balance & Robot Commissioning
-
-Topics:
-
-- Robot dynamics.
-- Center of mass and stability.
-- Joint-level feedback control.
-- Trajectory generation.
-- Walking controllers.
-- Power, communications, and safety.
-
-Lab:
-
-- Continue mechanical assembly.
-- Connect prepared wiring and communication interfaces.
-- Verify joint IDs and configurations.
-- Test joints and limbs independently.
-- Perform supported-motion tests.
-- Load and evaluate pretrained controllers.
-
-### Session 6 — Friday, January 15
-
-Whole-Body Integration & Walking
-
-Topics:
-
-- Whole-body coordination.
-- Balance and locomotion control.
-- Sim-to-real differences.
-- Debugging mechanical and control failures.
-
-Lab:
-
-- Complete humanoid integration.
-- Validate joint configurations and communication.
-- Perform supported standing and walking tests.
-- Attempt supervised walking demonstrations.
-- Record and resolve integration issues.
-
-Week 2 milestone:
-
-- One assembled Metal2Humanoid.
-- Completed subsystem and safety checks.
-- Supported standing and walking tests.
-- Walking demonstration targeted by the end of the week.
-
-If walking validation requires additional time, debugging continues into Week 3 without delaying the software curriculum.
+Monday, January 18 (Martin Luther King Jr. Day) and Wednesday, January 20 are breaks. Simulation and recorded traces let the teams continue software work while physical integration proceeds.
 
 ---
 
-# Week 3 — FIRE: Robot Learning & Skills
+## Week 4 · Demo Day
 
-Goal: Develop robot skills in simulation and deploy them to the humanoids where feasible.
+**What can the audience verify?** A team showing a turning skill might pause the recording where motion stops. The accompanying log lets a viewer check whether the robot reached the requested heading or its controller timed out.
 
-### Session 7 — Tuesday, January 19
+| Date | Activity |
+| --- | --- |
+| Tue, Jan 26 | **1–2:30 pm.** Lecture 8, applied humanoid robotics and guest talks. Part of the slot can be used for rehearsal if needed. |
+| Thu, Jan 28 | **1–2:30 pm.** Lecture 9, final class and guest lectures. |
+| Fri, Jan 29 | **Lab 4, Demo Day.** Show off the hardware you built and what the robot can do! |
 
-Reinforcement Learning & Locomotion
+Monday, January 25 is a break. Wednesday, January 27 is a break reserved for possible Demo Day preparation. Each team hands over **an annotated recording plus its supporting notebook or log**. Include a timestamp where a viewer can check the claim and identify the platform used. A recorded or simulated run can carry the demonstration when live hardware is unavailable.
 
-Topics:
+## Weekly notebooks
 
-- Markov decision processes.
-- Reinforcement learning and PPO.
-- Reward design.
-- Locomotion training.
-- Policy evaluation.
+The four student notebooks progress from a single motor to a sequence of skills. The teaching team releases each answer key after the cohort completes that assignment.
 
-Lab:
+1. [Motor model and position control](https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb). Explore a motor’s torque–speed curve, current limit, and joint response. The sample parameters illustrate the model. Use the course specification for the physical unit.
+2. [Limb kinematics](https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw2_limb_kinematics.ipynb). Compute forward and inverse kinematics on a simulated reference limb.
+3. [Locomotion policies](https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw3_locomotion_policy.ipynb). Evaluate a pretrained policy and explore how changes in training affect a skill.
+4. [Skill sequencing](https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw4_skill_sequencing.ipynb). Explore how skills fit together in the supplied simulation and investigate a failed sequence.
 
-- Run humanoid locomotion simulations.
-- Evaluate pretrained walking policies.
-- Modify rewards and controller parameters.
-- Train or fine-tune a locomotion policy.
-- Compare simulated and physical performance.
-- Continue physical walking validation if necessary.
+## Shared teaching equipment
 
-Assignment: Train or fine-tune a locomotion policy and evaluate its performance.
-
-### Session 8 — Thursday, January 21
-
-Imitation Learning & Sim-to-Real
-
-Topics:
-
-- Behavior cloning.
-- Demonstration datasets.
-- Diffusion policies.
-- Vision-language-action models.
-- Domain randomization.
-- Sim-to-real transfer.
-
-Lab:
-
-- Collect or inspect demonstration data.
-- Train or adapt a simple imitation-learning policy.
-- Test skills in simulation.
-- Deploy selected behaviors to hardware where feasible.
-- Compare learned and programmed behaviors.
-
-### Session 9 — Friday, January 22
-
-Robot Skills Development
-
-Topics:
-
-- Skill interfaces.
-- Skill preconditions and termination conditions.
-- Success and failure detection.
-- Reusable robot behaviors.
-- Execution monitoring.
-
-Lab:
-
-- Each team develops a robot skill or behavior.
-- Test skills in simulation.
-- Deploy feasible skills to physical hardware.
-- Evaluate reliability.
-- Integrate skills into a shared library.
-- Select final showcase demonstrations.
-
-Example skills:
-
-- Standing and balancing.
-- Walking to a target.
-- Turning.
-- Arm positioning and reaching.
-- Gestures.
-- Simple manipulation.
-- Recovery behaviors.
-
-Week 3 milestone:
-
-- Walking and control functionality validated or actively refined.
-- Six team-developed skills or behaviors.
-- Initial deployment of skills to physical hardware.
-- Shared robot skill library.
-
----
-
-# Week 4 — AIR: Planning, Integration & Showcase
-
-Goal: Combine skills into coordinated behaviors and demonstrate the two humanoids at a public event.
-
-### Session 10 — Tuesday, January 26
-
-Robot Skills & Task Planning
-
-Topics:
-
-- Hierarchical robot control.
-- Predicates and abstract states.
-- Preconditions and effects.
-- Symbolic planning.
-- Skill sequencing.
-- Task and motion planning.
-
-Lab:
-
-- Implement a basic task planner.
-- Define skill preconditions and effects.
-- Sequence multiple skills.
-- Test execution and recovery.
-- Connect planners to the shared skill library.
-
-Assignment: Implement skill sequencing or a simple task-and-motion planner.
-
-### Session 11 — Thursday, January 28
-
-Task and Motion Planning & Final Integration
-
-Topics:
-
-- Geometric constraints.
-- Motion planning.
-- Bilevel planning.
-- Learned skill integration.
-- Robust execution.
-
-Lab:
-
-- Integrate team-developed skills.
-- Test complete robot demonstrations.
-- Validate hardware and software interfaces.
-- Rehearse final presentations.
-- Complete safety checks.
-- Prepare backup demonstrations.
-
-### Session 12 — Friday, January 29
-
-Metal2Humanoid Public Showcase
-
-The final session will take place in a larger venue suitable for robot demonstrations and an invited audience.
-
-Activities:
-
-- Introduction to Metal2Humanoid.
-- Demonstration of student-built actuators.
-- BHL walking and skills demonstration.
-- Metal2Humanoid walking and skills demonstration.
-- Six team presentations.
-- Interactive demonstrations where safe.
-- Closing discussion and networking.
-
-Each team presents:
-
-- Its technical contribution.
-- The hardware or software it developed.
-- A live or recorded demonstration.
-- Results and lessons learned.
-
-Week 4 milestone:
-
-- Two humanoid platforms demonstrated.
-- Integrated robot skills and planning.
-- Six team presentations.
-- One public final showcase.
-
-Live demonstrations will depend on robot readiness and safety approval. Recorded and simulation backups will be prepared.
-
----
-
-# Hardware & Kits
-
-## Kit A — Individual Actuator Assembly
-
-20 kits, one per student.
-
-Each kit contains:
-
-- Motor.
-- Cycloidal gearbox components.
-- Bearings, spacers, and shafts.
-- Housing and fasteners.
-- Encoder.
-- Motor controller.
-- Wiring and connectors.
-- Parts tray and assembly guide.
-
-Instructor preparation:
-
-- Fabricate mechanical parts.
-- Prepare electronics and firmware.
-- Pre-solder difficult components where necessary.
-- Prepare calibration and testing stations.
-- Maintain spare motors, controllers, and mechanical components.
-
-Student-built actuators will be reused in subsequent demonstrations and robot assembly where compatible.
-
-## Kit B — BHL Demonstration & Integration
-
-Components:
-
-- Student-built actuators.
-- Prepared BHL-compatible mechanical structures.
-- Controller and communication interfaces.
-- Power supply.
-- Sensors.
-- Walking support fixture.
-- Validated gait controller.
-
-The Week 1 demonstration should use existing prepared hardware rather than requiring a separate complete set of actuators.
-
-Additional components required for BHL demonstrations and the final showcase will be determined from the final hardware configuration.
-
-## Kit C — Metal2Humanoid Assembly
-
-One custom humanoid, provisionally 26 DOF.
-
-Central robot components:
-
-- 6 hip actuators.
-- 2 waist actuators.
-- 2 neck actuators.
-- Torso, pelvis, and head.
-- Central electronics.
-- Power distribution.
-- Compute and communication interfaces.
-
-Limb components:
-
-- 2 legs with 3 actuators below the hip each: 6 actuators.
-- 2 arms with 5 actuators each: 10 actuators.
-
-Total installed actuators: 26.
-
-Additional components:
-
-- Structural parts.
-- Bearings and mechanical interfaces.
-- Brackets and linkages.
-- Fasteners.
-- Wiring and connectors.
-- Sensors.
-- Robot support fixture.
-
-Instructor preparation:
-
-- Finalize CAD and actuator selection.
-- Validate mechanical interfaces.
-- Prepare central electronics and power systems.
-- Fabricate structural parts.
-- Prepare six team assembly work packages.
-- Test individual actuators and subsystems.
-- Validate walking software before IAP.
-
----
-
-# Preliminary Inventory
-
-Final quantities must be confirmed against the frozen robot designs and the extent to which student-built actuators are reused.
-
-## Individual Actuator Kits
-
-- 20 individual student actuator kits.
-- 10–20% additional quantities of failure-prone components.
-- Spare motors, controllers, encoder boards, connectors, and gearbox parts.
-- Pre-soldered replacement electronics where appropriate.
-
-## BHL Demonstration Hardware
-
-- Prepared walking demonstration mechanism.
-- Student-built actuators reused where practical.
-- Additional actuators only where required by the final configuration.
-- Controllers, power, sensors, and communication interfaces.
-- Mechanical support and testing equipment.
-
-BHL actuator quantities must be counted based on actual simultaneous hardware requirements. Actuators reused between demonstrations and assemblies should not be counted twice.
-
-## Metal2Humanoid
-
-- 26 installed actuators, subject to final design confirmation.
-- Approximately 3–6 spare actuators or equivalent critical replacement components.
-- Prefabricated structural parts.
-- Power, compute, sensors, and communication hardware.
-- Mechanical and electrical replacement parts.
-
-## Shared Teaching Equipment
-
-- 6 team workstations.
-- 20 individual actuator assembly trays.
-- 4–8 protected actuator testing stations.
-- Hex keys, screwdrivers, and assembly tools.
-- Soldering equipment and appropriate ventilation.
-- Electrical test equipment.
-- 3D printers and workshop supplies.
-- Spare connectors, fasteners, and wiring.
-- Robot support fixtures and safety equipment.
-- Shared computing/GPU resources.
-- Simulation environments and pretrained policies.
-
-Spare-parts policy: Procure 10–20% extra quantities for failure-prone components, particularly motors, controllers, electronics, connectors, and printed mechanical parts. Not every spare must be a complete actuator.
-
----
-
-# Critical Preparation Before January
-
-## Hardware
-
-1. Freeze actuator and humanoid designs.
-2. Confirm the final bill of materials and supplier availability.
-3. Procure 20 individual actuator kits and appropriate spare parts.
-4. Fabricate all required mechanical components.
-5. Prepare electronics, wiring, and firmware.
-6. Build and validate the Week 1 walking demonstration mechanism.
-7. Prepare and test the humanoid assembly subsystems.
-8. Validate robot power and communication systems.
-9. Prepare walking controllers and safety fixtures.
-10. Rehearse the complete assembly and testing process.
-
-## Software
-
-1. Prepare motor-modeling and actuator-control notebooks.
-2. Validate robot simulation environments.
-3. Prepare kinematics and dynamics exercises.
-4. Prepare pretrained locomotion checkpoints.
-5. Prepare RL and imitation-learning exercises.
-6. Implement shared robot skill interfaces.
-7. Prepare planning and skill-sequencing exercises.
-8. Test hardware deployment and recovery procedures.
-9. Prepare simulation and recorded demonstration backups.
-
-## Logistics
-
-1. Assign students to six teams.
-2. Reserve one lab for integrated lecture-lab sessions.
-3. Confirm additional supervised lab access.
-4. Finalize assembly instructions and safety checklists.
-5. Rehearse each major lab activity.
-6. Reserve a larger venue for the January 29 showcase.
-7. Prepare demonstration stations and presentation equipment.
-8. Arrange invitations and event logistics.
-9. Confirm final demonstration safety procedures.
-
----
-
-# Feasibility & Contingencies
-
-### Week 1
-
-Individual actuator assembly requires prefabricated parts, prepared electronics, and rehearsed instructions.
-
-Students should work simultaneously, with powered testing performed at supervised stations.
-
-### Week 2
-
-Full humanoid assembly and walking is an ambitious milestone.
-
-The mechanical design, electronics, control interfaces, and walking software should be validated before January. The course focuses on assembly, integration, testing, and understanding the system rather than developing an untested robot from scratch.
-
-Walking validation may extend into Week 3.
-
-### Week 3
-
-Skills development begins on schedule even if physical robot debugging continues.
-
-Simulation and pretrained policies ensure that hardware delays do not block software progress.
-
-### Week 4
-
-The final showcase will feature both humanoid platforms, with live demonstrations selected according to their readiness and safety.
-
-Every team should prepare a recorded or simulated backup.
-
----
-
-# Final Course Milestones
-
-EARTH — Week 1
-
-- 20 student-built actuators.
-- Walking demonstration using student-built hardware.
-
-WATER — Week 2
-
-- One assembled Metal2Humanoid.
-- Robot commissioning and initial walking tests.
-- Walking validation may continue into Week 3.
-
-FIRE — Week 3
-
-- Six team-developed robot skills.
-- Locomotion and imitation-learning experiments.
-- Initial hardware deployment.
-
-AIR — Week 4
-
-- Integrated robot skills and planning.
-- Demonstrations featuring BHL and Metal2Humanoid.
-- Six team presentations.
-- Public showcase on January 29.
-
-Overall outcome: Students experience the full humanoid robotics pipeline—from motors and gearboxes to robot assembly, locomotion, learning, planning, and system integration—culminating in a public demonstration of their work.
+The teaching team prepares supervised actuator test stations, robot support fixtures, and shared simulation resources. Kits and robots stay with the course. Before students connect hardware, staff check the actual mounting, joint mapping, control interfaces, and operating limits for that build. The older Berkeley reference guides and simulation checkpoints describe their own hardware configurations.

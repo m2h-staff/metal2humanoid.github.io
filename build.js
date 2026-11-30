@@ -42,20 +42,19 @@ const need = (cond, msg) => { if (!cond) problems.push(msg); };
 
 need(/^https?:\/\//.test(data.site.siteUrl), 'site.siteUrl must be an absolute URL');
 need(!data.site.basePath || /^\/[^/]/.test(data.site.basePath), "site.basePath must be '' or start with '/' (e.g. '/metal2humanoid')");
-need(/@/.test(data.site.contact.course.email), 'site.contact.course.email is required');
-need(/@/.test(data.site.contact.sponsor.email), 'site.contact.sponsor.email is required');
+const contact = data.site.contact.course;
+need(contact.local && contact.domain && !contact.local.includes('@') && !contact.domain.includes('@'),
+  'site.contact.course requires separate local and domain parts');
+if (data.site.contact.formUrl) {
+  need(/^https:\/\//.test(data.site.contact.formUrl), 'site.contact.formUrl must be an HTTPS URL');
+}
 
-if (data.site.apply && data.site.apply.enabled) {
-  const a = data.site.apply;
-  need(/^https?:\/\//.test(a.url || ''), 'site.apply.url must be an absolute URL');
-  need(a.headline && a.buttonLabel, 'site.apply needs a headline and a buttonLabel');
-  need(!a.deadline || /^\d{4}-\d{2}-\d{2}$/.test(a.deadline), 'site.apply.deadline must be YYYY-MM-DD');
-  const today = new Date().toISOString().slice(0, 10);
-  if (a.deadline && a.deadline < today) {
-    console.warn(`warning: the application deadline ${a.deadline} has passed; the apply banner and button are not rendered. Update site.apply and site.status.registration in data/site.json.`);
-    a.enabled = false;
-    data.site.status.registration.open = false;
-  }
+if (data.site.apply?.enabled) {
+  const { url, buttonLabel, closesAt } = data.site.apply;
+  need(/^https:\/\//.test(url || ''), 'site.apply.url must be an HTTPS URL');
+  need(buttonLabel, 'site.apply.buttonLabel is required');
+  need(/(?:Z|[+-]\d{2}:\d{2})$/.test(closesAt) && Number.isFinite(Date.parse(closesAt)),
+    'site.apply.closesAt must be a timestamp with a UTC offset');
 }
 
 const MATERIAL_KEYS = ['slides', 'notes', 'recording', 'instructions', 'code', 'notebook'];
@@ -85,8 +84,8 @@ data.progress.entries.forEach((e) => {
   }
 });
 
-[data.people.teaching, data.people.facultySponsor, data.people.community].forEach((group) =>
-  group.people.forEach((p) => need(p.name && p.role, `people: every entry needs a name and role (${p.name || '?'})`)));
+data.people.members.forEach((person) =>
+  need(person.name && person.role, 'each person in the course roster needs a name and role'));
 
 (data.sponsors.confirmed || []).forEach((s) => need(s.name, 'sponsors.confirmed entries need a name'));
 
@@ -110,7 +109,7 @@ const pages = {
   'sponsor.html': page({
     site,
     title: `How to Sponsor · ${site.name}`,
-    description: `${data.sponsors.headline} Support the proposed MIT IAP 2027 course with hardware, tools, fabrication, funding, or mentorship.`,
+    description: `${data.sponsors.headline} Support student builds with hardware, tools, fabrication, funding, or mentorship.`,
     path: 'sponsor.html',
     current: 'sponsor.html',
     body: renderSponsor(data)
@@ -126,8 +125,8 @@ const pages = {
   })
 };
 
-// robots.txt follows the draft flag: disallow crawling while the site is marked as a draft.
-const robotsTxt = site.draft && site.draft.enabled
+// Search indexing is independent of the session’s registration status.
+const robotsTxt = site.allowIndexing === false
   ? 'User-agent: *\nDisallow: /\n'
   : `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl.replace(/\/$/, '')}${base}/sitemap.txt\n`;
 pages['robots.txt'] = robotsTxt;

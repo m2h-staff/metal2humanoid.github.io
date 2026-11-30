@@ -1,169 +1,133 @@
 {
-  "_doc": "Resource groups for the Materials section. Item 'status' is one of: available, coming, in-progress, external. Give 'url' only for real, public destinations; omit it (or set null) for unreleased items. Use 'attribution' for third-party resources. 'pendingUrl' keeps a destination on file for an item whose public page is not live yet; move it to 'url' and set status 'available' once it resolves (node build.js --check-links verifies external links).",
-  "intro": "Materials are posted here as they are released. Items marked “coming soon” are being prepared by the teaching team. Third-party resources are credited to their authors and are not Metal2Humanoid course materials.",
+  "intro": "Start with the lesson notes or open a student notebook. The January course plan gives the dates, lab milestones, and Demo Day handoff.",
   "groups": [
     {
-      "title": "Course plan and syllabus",
+      "title": "Course notes and code",
       "items": [
         {
-          "title": "Metal2Humanoid IAP 2027 course plan (PDF)",
+          "title": "Lesson notes by topic",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/tree/main/material/notes",
+          "status": "available",
+          "note": "Read about hardware, kinematics, planning, robot learning, and control."
+        },
+        {
+          "title": "Metal2Humanoid course repository",
+          "url": "https://github.com/hbrnetwork/metal2humanoid",
+          "status": "available",
+          "note": "Source code, robot models, and teaching materials from the course team and HBRN contributors."
+        },
+        {
+          "title": "MIT IAP 2027 course plan (PDF)",
           "url": "assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf",
           "status": "available",
           "download": true,
-          "note": "Sessions, milestones, kits, preparation, and contingencies. Updated November 2026; details marked provisional may change."
-        },
+          "note": "The January schedule, individual and team work, and what to bring to Demo Day."
+        }
+      ]
+    },
+    {
+      "title": "Student notebooks",
+      "items": [
         {
-          "title": "Original proposal syllabus, October 2026 (PDF)",
-          "url": "assets/docs/Metal2Humanoid_IAP_2027_Syllabus.pdf",
+          "title": "Set up the simulation notebooks",
+          "url": "https://github.com/hbrnetwork/metal2humanoid#quick-start-simulation-only",
           "status": "available",
-          "download": true,
-          "note": "The two-page syllabus submitted with the IAP proposal. Where it differs from the course plan, the plan is current."
-        }
-      ]
-    },
-    {
-      "title": "Lecture notes and slides",
-      "items": [
-        {
-          "title": "Slides and notes for the twelve sessions",
-          "status": "coming",
-          "note": "Posted in the schedule before each session."
+          "note": "Install the Python environment and open the exercises in JupyterLab."
         },
         {
-          "title": "Lecture briefs and reading list (eight lectures)",
-          "status": "coming",
-          "note": "Goals, content, what each assignment needs from the lecture, demos and reading. Link goes live when the course repository update is published.",
-          "pendingUrl": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/lectures/README.md"
-        },
-        {
-          "title": "Course wiki: lesson notes by topic",
-          "url": "https://github.com/hbrnetwork/metal2humanoid/tree/main/material/notes",
+          "title": "Week 1 · Model a motor and control one joint",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb",
           "status": "available",
-          "note": "Background reading (motors, actuators, kinematics, planning, reinforcement learning, systems)."
+          "note": "Plot a torque–speed curve using the example motor’s parameters. Use the course actuator specification for the physical build."
+        },
+        {
+          "title": "Week 2 · Test limb kinematics",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw2_limb_kinematics.ipynb",
+          "status": "available",
+          "note": "Predict where a model limb will reach, then compare the predicted and simulated positions."
+        },
+        {
+          "title": "Week 3 · Evaluate a locomotion policy",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw3_locomotion_policy.ipynb",
+          "status": "available",
+          "note": "Run a reference policy in simulation and test how changes in the simulated robot affect its performance."
+        },
+        {
+          "title": "Week 4 · Sequence robot skills",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw4_skill_sequencing.ipynb",
+          "status": "available",
+          "note": "Plan a sequence of skills, inspect the execution trace, and compare outcomes across trials."
         }
       ]
     },
     {
-      "title": "Lab instructions",
+      "title": "Simulation tools",
       "items": [
         {
-          "title": "Lab guides for the twelve sessions",
-          "status": "coming",
-          "note": "Actuator assembly and testing, humanoid subsystem assembly and commissioning, skills development, planning, and showcase preparation."
+          "title": "Robot models for simulation",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/tree/main/embodiments",
+          "status": "available",
+          "note": "Inspect the MuJoCo robot descriptions, model credits, and viewing instructions."
+        },
+        {
+          "title": "Train and evaluate standing and walking policies",
+          "url": "https://github.com/hbrnetwork/metal2humanoid/tree/main/projects/standwalk",
+          "status": "available",
+          "note": "Use a pretrained checkpoint, evaluate a command, or add another robot model."
         }
       ]
     },
     {
-      "title": "Python notebooks and code",
+      "title": "Berkeley Humanoid Lite hardware references",
       "items": [
         {
-          "title": "Course repository on GitHub",
-          "url": "https://github.com/hbrnetwork/metal2humanoid",
-          "status": "in-progress",
-          "note": "Open curriculum repository with robot embodiment files, the locomotion scaffold, notes and the IAP assignments."
-        },
-        {
-          "title": "Assignment notebooks (four weekly assignments)",
-          "status": "coming",
-          "note": "Scaffolded, fill-in-the-blank Python notebooks; run locally or in Google Colab (links in the folder README). Link goes live when the course repository update is published.",
-          "pendingUrl": "https://github.com/hbrnetwork/metal2humanoid/tree/main/projects/iap/"
-        },
-        {
-          "title": "Technical report template",
-          "status": "coming",
-          "pendingUrl": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/report_template.mdx",
-          "note": "Link goes live when the course repository update is published."
-        }
-      ]
-    },
-    {
-      "title": "Hardware assembly guides",
-      "items": [
-        {
-          "title": "Berkeley Humanoid Lite: getting started with hardware",
-          "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware",
-          "status": "external",
-          "attribution": "Berkeley Humanoid Lite project documentation"
-        },
-        {
-          "title": "Berkeley Humanoid Lite: building the actuator",
+          "title": "Build the Berkeley actuator",
           "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/building-the-actuator",
           "status": "external",
           "attribution": "Berkeley Humanoid Lite project documentation"
         },
         {
-          "title": "Course-specific assembly notes and kit checklists",
-          "status": "coming"
-        }
-      ]
-    },
-    {
-      "title": "CAD and bill of materials",
-      "items": [
-        {
-          "title": "Berkeley Humanoid Lite: materials and parts (BOM)",
+          "title": "Berkeley materials and parts list",
           "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/materials-and-parts-bom",
           "status": "external",
           "attribution": "Berkeley Humanoid Lite project documentation"
         },
         {
-          "title": "Berkeley Humanoid Lite: releases (CAD and 3D-print files)",
+          "title": "Berkeley CAD and 3D-print files",
           "url": "https://berkeley-humanoid-lite.gitbook.io/docs/releases",
           "status": "external",
-          "attribution": "Berkeley Humanoid Lite project; hardware files are released under CC BY-SA 4.0"
-        },
-        {
-          "title": "Course kit bill of materials",
-          "status": "coming",
-          "note": "Published once the kit is finalized."
-        }
-      ]
-    },
-    {
-      "title": "Simulation setup",
-      "items": [
-        {
-          "title": "Simulation environment setup guide",
-          "status": "coming",
-          "note": "Python with MuJoCo and PyTorch; the notebooks also run in Google Colab. Link goes live when the course repository update is published.",
-          "pendingUrl": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/README.md#setup-local"
-        },
-        {
-          "title": "Berkeley Humanoid Lite: training environment",
-          "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/training-environment",
-          "status": "external",
-          "attribution": "Berkeley Humanoid Lite project documentation"
+          "attribution": "Hybrid Robotics, UC Berkeley. Hardware files licensed under CC BY-SA 4.0."
         }
       ]
     }
   ],
   "platform": {
-    "title": "Two platforms",
-    "text": "Week 1 uses Berkeley Humanoid Lite, an open-source humanoid from the Hybrid Robotics group at UC Berkeley with modular 3D-printed cycloidal actuators, as the actuator and introductory platform: every student builds a BHL-style actuator, and a prepared BHL-like mechanism walks on student-built actuators by Friday. From Week 2 the course moves to the Metal2Humanoid, a larger custom humanoid (provisionally 26 actuated joints) assembled and commissioned by the six teams. Its CAD and actuator selection are being finalized before January. Berkeley Humanoid Lite's software is MIT-licensed and its hardware files are CC BY-SA 4.0.",
+    "title": "Berkeley Humanoid Lite reference model",
+    "text": "The Hybrid Robotics group at UC Berkeley publishes this humanoid’s mechanical design and software. The course uses the model for simulation and comparison. The January actuator has its own design. The team is considering a Berkeley-based humanoid or Metal2Humanoid itself for Week 1. The custom humanoid CAD and course kit bill of materials are still in preparation.",
     "media": {
       "type": "video",
       "src": "assets/video/bhl-turntable.mp4",
       "poster": "assets/img/bhl-turntable-poster.jpg",
-      "alt": "Turntable render of the Berkeley Humanoid Lite robot model rotating through a full turn.",
+      "alt": "The Berkeley Humanoid Lite reference model rotates through a full turn.",
       "width": 960,
       "height": 720,
-      "caption": "Turntable of the Berkeley Humanoid Lite model the course platform is derived from, rendered from the published robot description (CC BY-SA 4.0)."
+      "caption": "Rotating view of the Berkeley Humanoid Lite reference model. Rendered from the published robot description by the course team. Model by Hybrid Robotics, UC Berkeley, CC BY-SA 4.0."
     },
     "links": [
       {
-        "label": "Project website",
+        "label": "Berkeley project",
         "url": "https://lite.berkeley-humanoid.org/"
       },
       {
-        "label": "Documentation",
+        "label": "Build documentation",
         "url": "https://berkeley-humanoid-lite.gitbook.io/docs"
       },
       {
-        "label": "Code on GitHub",
+        "label": "Berkeley software (MIT License)",
         "url": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite"
       },
       {
-        "label": "Paper (arXiv:2504.17249)",
+        "label": "Read the research paper",
         "url": "https://arxiv.org/abs/2504.17249"
       }
     ]

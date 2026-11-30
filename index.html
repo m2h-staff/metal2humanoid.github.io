@@ -3,728 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metal2Humanoid: Building a Humanoid Robot from the Ground Up</title>
-<meta name="description" content="Metal2Humanoid is a proposed non-credit MIT IAP 2027 course: four weeks of integrated lecture-lab sessions in which every student builds an actuator, teams assemble and program a custom humanoid, and the course ends with a public showcase on January 29, 2027.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFAF7">
+<meta name="theme-color" content="#191619">
+<title>Metal2Humanoid: Design your actuator, build the humanoid.</title>
+<meta name="description" content="Metal2Humanoid is a hands-on community robotics course covering actuator design, robot assembly, simulation, and policy training. Explore the course or join the January 2027 MIT IAP offering.">
 <link rel="canonical" href="https://metal2humanoid.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Metal2Humanoid">
-<meta property="og:title" content="Metal2Humanoid: Building a Humanoid Robot from the Ground Up">
-<meta property="og:description" content="Metal2Humanoid is a proposed non-credit MIT IAP 2027 course: four weeks of integrated lecture-lab sessions in which every student builds an actuator, teams assemble and program a custom humanoid, and the course ends with a public showcase on January 29, 2027.">
+<meta property="og:title" content="Metal2Humanoid: Design your actuator, build the humanoid.">
+<meta property="og:description" content="Metal2Humanoid is a hands-on community robotics course covering actuator design, robot assembly, simulation, and policy training. Explore the course or join the January 2027 MIT IAP offering.">
 <meta property="og:url" content="https://metal2humanoid.github.io/">
 <meta property="og:image" content="https://metal2humanoid.github.io/assets/img/og-image.png">
-<meta property="og:image:alt" content="Metal2Humanoid: Building a Humanoid Robot from the Ground Up. Motor, Actuator, Motion, Learning, Humanoid.">
+<meta property="og:image:alt" content="Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. The Roboto Origin model walks in a MuJoCo simulation. Students will build a different humanoid design.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Metal2Humanoid: Building a Humanoid Robot from the Ground Up">
-<meta name="twitter:description" content="Metal2Humanoid is a proposed non-credit MIT IAP 2027 course: four weeks of integrated lecture-lab sessions in which every student builds an actuator, teams assemble and program a custom humanoid, and the course ends with a public showcase on January 29, 2027.">
+<meta name="twitter:title" content="Metal2Humanoid: Design your actuator, build the humanoid.">
+<meta name="twitter:description" content="Metal2Humanoid is a hands-on community robotics course covering actuator design, robot assembly, simulation, and policy training. Explore the course or join the January 2027 MIT IAP offering.">
 <meta name="twitter:image" content="https://metal2humanoid.github.io/assets/img/og-image.png">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FBFAF7">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script src="assets/js/appearance.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/course.css">
+<script defer src="assets/js/course.js"></script>
+<link rel="stylesheet" href="assets/css/team.css">
+<script defer src="assets/js/contact.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#A64B1F"/><circle cx="29" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="29" cy="32" r="4.5" fill="#fff"/><path d="M46 32h11" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg><span class="brand-name">Metal2Humanoid</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
-      <ul id="site-menu" class="nav-list"><li><a href="#overview" aria-current="page">Overview</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#materials">Materials</a></li><li><a href="#team">Team</a></li><li><a href="#progress">Progress</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener" class="nav-cta">Apply</a></li></ul>
-    </nav>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="brand" href="index.html">Metal2Humanoid <span class="brand-version">v0.1.0</span></a>
+      <span class="site-byline">By the course instructors and members of the Homebrew Robotics Network.</span>
+      <details class="appearance-picker" id="appearance-picker">
+    <summary aria-label="Appearance settings" aria-controls="appearance-options">
+      <span class="appearance-glyph" aria-hidden="true"></span>
+    </summary>
+    <fieldset id="appearance-options">
+      <legend>Appearance</legend>
+      <label><input type="radio" name="appearance" value="system" id="appearance-system" checked>System</label>
+      <label><input type="radio" name="appearance" value="light" id="appearance-light">Light</label>
+      <label><input type="radio" name="appearance" value="dark" id="appearance-dark">Dark</label>
+    </fieldset>
+  </details>
+    </div>
   </div>
 </header>
-<section class="apply-banner" aria-labelledby="apply-title">
-  <div class="wrap apply-inner">
-    <div class="apply-copy">
-      <p class="apply-kicker">Current MIT students · applications open</p>
-      <h2 id="apply-title" class="apply-headline">Apply by Friday, December 12 to take Metal2Humanoid this IAP</h2>
-      <p class="apply-text">About 20 places in six teams, January 4–29, 2027, non-credit. No prior hardware, control, or machine learning experience is required. The application is a short Google Form.</p>
-    </div>
-    <p class="apply-action"><a class="button apply-button" href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Apply now <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="apply-due">Deadline: Friday, December 12, 2026</span></p>
-  </div>
-</section>
-<div class="draft-banner" role="note"><div class="wrap">Updated November 4, 2026. Items marked provisional are being finalized with the course team.</div></div>
 <main id="main" tabindex="-1">
-<section class="hero has-image" id="overview" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-  <div class="hero-copy">
-    <p class="eyebrow"><span>Proposed</span><span class="sep" aria-hidden="true">·</span><span>MIT IAP 2027</span><span class="sep" aria-hidden="true">·</span><span>Non-credit</span><span class="sep" aria-hidden="true">·</span><span>January 4–29, 2027</span><span class="sep" aria-hidden="true">·</span><span>Public showcase January 29</span></p>
-    <h1 id="hero-title" class="hero-title">Metal2Humanoid</h1>
-    <p class="hero-subtitle">Building a Humanoid Robot from the Ground Up</p>
-    <p class="hero-lede">A hands-on introduction to humanoid robotics—from motors and actuators to coordinated motion and learned behavior. Over four weeks, students work in teams to assemble, program, and test components of an open-source humanoid.</p>
-    <p class="hero-secondary">Every student builds an actuator in Week 1 on the Berkeley Humanoid Lite platform. Teams then assemble, commission, and program the Metal2Humanoid, a larger custom humanoid, and the course ends with a public showcase of both robots on January 29.</p>
-    <p class="actions">
-      <a class="button button-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Apply to attend <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="button" href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> View the course plan <span class="muted-inline">(PDF)</span></a>
-      <a class="button" href="#schedule">Explore the schedule</a>
-      <a class="button" href="sponsor.html">Support the course</a>
-    </p>
-    <p class="apply-deadline"><strong>Applications close Friday, December 12, 2026.</strong> Open to current MIT undergraduate and graduate students.</p>
-    <p class="status-line"><strong>Status:</strong> Proposed as a non-credit MIT IAP 2027 activity; approval, meeting times, and rooms are provisional. Applications from current MIT students are open until Friday, December 12, 2026. Questions: <a href="mailto:wbm3@mit.edu?subject=Metal2Humanoid%20(IAP%202027)%20question">wbm3@mit.edu</a>.</p>
+<div class="course-page wrap"><nav class="offering-nav" aria-label="Course views">
+    <div class="offering-switch"><a href="#overview">Overview</a><a href="#january">Jan ’27 MIT</a></div>
+    <span class="offering-note">More locations planned</span>
+  </nav>
+    <section class="course-panel" id="january" aria-labelledby="hero-title">
+    <div class="course-hero">
+      <div class="course-hero-copy">
+        <p class="course-eyebrow">MIT IAP 2027</p>
+        <h1 id="hero-title" tabindex="-1">Design your actuator, build the humanoid.</h1>
+        <p class="course-intro">Hands-on course covering actuator design, humanoid robots, simulation, and policy training.</p>
+        <div class="course-signup" data-closes-at="2026-12-13T00:00:00-05:00" data-enabled="true">
+    <p class="course-eligible" data-signup-closed>This offering is for current MIT students with basic programming experience. No prior hardware experience required.</p>
+    <p class="course-eligible" data-signup-open hidden>Current MIT students with basic programming experience can apply. No prior hardware experience required.</p>
+    <div class="signup-actions" data-signup-open hidden>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener" class="course-apply">Apply for IAP</a>
+      <p class="course-deadline">Apply by <time datetime="2026-12-13T04:59:00.000Z">Saturday, Dec 12, 2026, at 11:59 pm</time>.</p>
+    </div>
+    <noscript><p class="signup-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Check application status</a> · <a href="#iap-2027-weekly-hours">View the January schedule</a></p></noscript>
+    <div class="signup-closed" data-signup-closed hidden>
+      <p>Applications for IAP 2027 are closed.</p><a href="#iap-2027-weekly-hours">View the January schedule</a></div>
+    <a href="#overview" class="participate-link">Other ways to take part</a>
   </div>
-  <figure class="hero-figure">
-    <img src="assets/img/renders/bhl-humanoid.jpg" alt="Render of the Berkeley Humanoid Lite robot standing, seen from the front left: a light-gray 3D-printed humanoid with visible actuator housings at every joint." width="800" height="1000" decoding="async" fetchpriority="high">
-    <figcaption>Berkeley Humanoid Lite, the Week 1 actuator and introductory platform. Rendered by the course team from the published robot model (CC BY-SA 4.0).</figcaption>
-  </figure>
-  </div>
-  <div class="wrap wrap-wide">
-    <figure class="progression" aria-labelledby="progression-caption"><svg class="progression-h" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" aria-hidden="true" focusable="false"><defs><marker id="prog-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8C8577"/></marker></defs><line x1="142" y1="78" x2="258" y2="78" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="200" y="62" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 1</text><text x="200" y="102" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#8C8577">Jan 4–8</text><line x1="342" y1="78" x2="458" y2="78" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="400" y="62" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 2</text><text x="400" y="102" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#8C8577">Jan 11–15</text><line x1="542" y1="78" x2="658" y2="78" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="600" y="62" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 3</text><text x="600" y="102" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#8C8577">Jan 18–22</text><line x1="742" y1="78" x2="858" y2="78" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="800" y="62" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 4</text><text x="800" y="102" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#8C8577">Jan 25–29</text><g transform="translate(100 78)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><rect x="-22" y="-13" width="34" height="26" rx="4"/><path d="M12 0h12M-22-6h-7M-22 6h-7"/><path d="M-14-13v26M-6-13v26M2-13v26" opacity=".45"/></g></g><text x="100" y="144" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1C1B19">Motor</text><g transform="translate(300 78)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><circle cx="-4" cy="0" r="13"/><path d="M-4-20v4M-4 16v4M-24 0h4M12 0h4M-18.1-14.1l2.8 2.8M7.3 11.3l2.8 2.8M-18.1 14.1l2.8-2.8M7.3-11.3l2.8-2.8"/><circle cx="-4" cy="0" r="4"/><path d="M9 0h17" opacity=".8"/></g></g><text x="300" y="144" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1C1B19">Actuator</text><g transform="translate(500 78)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><path d="M-20 18-6-6 16 2"/><circle cx="-20" cy="18" r="4"/><circle cx="-6" cy="-6" r="4"/><circle cx="16" cy="2" r="4"/><path d="M18-14a18 18 0 0 1 4 12" stroke-dasharray="3 4" opacity=".7"/></g></g><text x="500" y="144" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1C1B19">Motion</text><g transform="translate(700 78)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><path d="M-20-18v36h40"/><path d="M-14 12c6 0 7-4 10-12s4-10 8-12 8-2 14-2" /><circle cx="18" cy="-13" r="2.5" fill="currentColor" stroke="none"/></g></g><text x="700" y="144" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1C1B19">Learning</text><g transform="translate(900 78)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><circle cx="0" cy="-18" r="5"/><rect x="-7" y="-10" width="14" height="16" rx="3"/><path d="M-7-6l-9 10M7-6l9 10M-4 6l-5 16M4 6l5 16"/></g></g><text x="900" y="144" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1C1B19">Humanoid</text></svg><svg class="progression-v" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 584" aria-hidden="true" focusable="false"><defs><marker id="prog-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8C8577"/></marker></defs><line x1="56" y1="94" x2="56" y2="128" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="114" y="116" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 1 <tspan fill="#8C8577">· Jan 4–8</tspan></text><line x1="56" y1="212" x2="56" y2="246" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="114" y="234" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 2 <tspan fill="#8C8577">· Jan 11–15</tspan></text><line x1="56" y1="330" x2="56" y2="364" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="114" y="352" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 3 <tspan fill="#8C8577">· Jan 18–22</tspan></text><line x1="56" y1="448" x2="56" y2="482" stroke="#B8B2A7" stroke-width="2" marker-end="url(#prog-arrow)"/><text x="114" y="470" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#5D5A54">Week 4 <tspan fill="#8C8577">· Jan 25–29</tspan></text><g transform="translate(56 52)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><rect x="-22" y="-13" width="34" height="26" rx="4"/><path d="M12 0h12M-22-6h-7M-22 6h-7"/><path d="M-14-13v26M-6-13v26M2-13v26" opacity=".45"/></g></g><text x="114" y="59" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1C1B19">Motor</text><g transform="translate(56 170)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><circle cx="-4" cy="0" r="13"/><path d="M-4-20v4M-4 16v4M-24 0h4M12 0h4M-18.1-14.1l2.8 2.8M7.3 11.3l2.8 2.8M-18.1 14.1l2.8-2.8M7.3-11.3l2.8-2.8"/><circle cx="-4" cy="0" r="4"/><path d="M9 0h17" opacity=".8"/></g></g><text x="114" y="177" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1C1B19">Actuator</text><g transform="translate(56 288)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><path d="M-20 18-6-6 16 2"/><circle cx="-20" cy="18" r="4"/><circle cx="-6" cy="-6" r="4"/><circle cx="16" cy="2" r="4"/><path d="M18-14a18 18 0 0 1 4 12" stroke-dasharray="3 4" opacity=".7"/></g></g><text x="114" y="295" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1C1B19">Motion</text><g transform="translate(56 406)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><path d="M-20-18v36h40"/><path d="M-14 12c6 0 7-4 10-12s4-10 8-12 8-2 14-2" /><circle cx="18" cy="-13" r="2.5" fill="currentColor" stroke="none"/></g></g><text x="114" y="413" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1C1B19">Learning</text><g transform="translate(56 524)"><circle r="34" fill="#F6E9E0" stroke="#A64B1F" stroke-width="2"/><g fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#1C1B19"><circle cx="0" cy="-18" r="5"/><rect x="-7" y="-10" width="14" height="16" rx="3"/><path d="M-7-6l-9 10M7-6l9 10M-4 6l-5 16M4 6l5 16"/></g></g><text x="114" y="531" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1C1B19">Humanoid</text></svg><figcaption id="progression-caption">Course progression: Motor → Actuator → Motion → Learning → Humanoid. One step per week, from a single motor to an integrated humanoid.</figcaption></figure>
-  </div>
-</section>
-<section class="section section-facts" aria-labelledby="facts-title">
-  <div class="wrap">
+        <section id="schedule" class="course-facts" aria-labelledby="facts-title">
     <h2 id="facts-title">At a glance</h2>
-    <dl class="facts">
-      <div class="fact"><dt>When</dt><dd>January 4–29, 2027 (four weeks)</dd></div>
-<div class="fact"><dt>Offering</dt><dd>Proposed MIT IAP 2027 activity <span class="status status-provisional">Approval pending</span></dd></div>
-<div class="fact"><dt>Format</dt><dd>12 integrated lecture-lab sessions of about three hours, tentatively Tuesdays, Thursdays, and Fridays, plus supervised open lab time <span class="status status-provisional">Provisional</span></dd></div>
-<div class="fact"><dt>Credit</dt><dd>Non-credit; no formal grade</dd></div>
-<div class="fact"><dt>Audience</dt><dd>Undergraduates; graduate students welcome</dd></div>
-<div class="fact"><dt>Enrollment</dt><dd>20 students in six teams of two to four; every student builds an actuator</dd></div>
-<div class="fact"><dt>Prerequisites</dt><dd>Basic programming, such as an introductory computer science or robotics course or equivalent experience. Assignments use Python. No prior hardware assembly, control theory, or machine learning experience is required.</dd></div>
-<div class="fact"><dt>Location</dt><dd>One primary robotics lab for all sessions, plus a larger venue for the final showcase <span class="status status-provisional">Provisional</span></dd></div>
-<div class="fact"><dt>Scheduled hours</dt><dd>About 36 hours over 12 sessions, plus open lab time</dd></div>
-<div class="fact"><dt>Final showcase</dt><dd>Friday, January 29, 2027: public demonstrations of both humanoids with an invited audience <span class="status status-provisional">Venue to be confirmed</span></dd></div>
-<div class="fact"><dt>Faculty sponsor</dt><dd>Tomás Lozano-Pérez, MIT EECS</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="section" id="learn" aria-labelledby="learn-title">
-  <div class="wrap">
-    <h2 id="learn-title">What students will learn</h2>
-    <ol class="stages">
-      <li class="stage">
-        <figure class="stage-figure"><img class="stage-media" src="assets/img/renders/actuator-exploded.jpg" alt="Exploded render of the Berkeley Humanoid Lite 6512 cycloidal actuator: rear housing, dark motor shell, motor and input shafts, middle housing, output shaft halves, copper-colored cycloidal disk, and front housing laid out along the axis." width="900" height="900" loading="lazy" decoding="async"><figcaption>Inside the actuator: an exploded render of the printed 6512 cycloidal module (BHL design, CC BY-SA 4.0).</figcaption></figure>
-        <p class="stage-week">Week 1 · Earth</p>
-        <h3 class="stage-title">Motor <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span>Actuator</h3>
-        <p>BLDC motors, drivers, cycloidal gearboxes, encoders, and PID control. Every student assembles, calibrates, and tests their own actuator; by Friday, selected student-built actuators drive a prepared walking mechanism.</p>
-      </li>
-<li class="stage">
-        <figure class="stage-figure"><img class="stage-media" src="assets/img/renders/bhl-leg.jpg" alt="Render of a single Berkeley Humanoid Lite leg from hip actuators to flat foot." width="900" height="900" loading="lazy" decoding="async"><figcaption>Teams assemble legs, arms, and torso in Week 2. A Berkeley Humanoid Lite leg is shown; the Metal2Humanoid design is being finalized (render, CC BY-SA 4.0).</figcaption></figure>
-        <p class="stage-week">Week 2 · Water</p>
-        <h3 class="stage-title">Actuator <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span>Motion</h3>
-        <p>Kinematics, dynamics, balance, and humanoid architecture. Six teams assemble the Metal2Humanoid (legs, arms, torso, and integration), commission it, and run supported standing and walking tests, targeting walking by Friday.</p>
-      </li>
-<li class="stage">
-        <figure class="stage-figure"><img class="stage-media" src="assets/img/renders/montage-4-square.jpg" alt="Four simulated humanoid robots walking on a checkered floor in a two-by-two grid." width="900" height="900" loading="lazy" decoding="async"><figcaption>The Week 3 scaffold: the same training pipeline walking four open robots in MuJoCo, the starting point for team skills (simulation).</figcaption></figure>
-        <p class="stage-week">Week 3 · Fire</p>
-        <h3 class="stage-title">Motion <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span>Learning</h3>
-        <p>Reinforcement learning, imitation learning, and sim-to-real transfer. Teams train or fine-tune policies, develop one robot skill each, deploy feasible skills to hardware, and build a shared skill library.</p>
-      </li>
-<li class="stage">
-        <figure class="stage-figure"><img class="stage-media" src="assets/img/renders/bhl-humanoid-front.jpg" alt="Front render of the complete Berkeley Humanoid Lite robot with legs, torso, and arms." width="900" height="900" loading="lazy" decoding="async"><figcaption>Integration and showcase: both humanoids demonstrate skills and planning on January 29 (Berkeley Humanoid Lite render, CC BY-SA 4.0).</figcaption></figure>
-        <p class="stage-week">Week 4 · Air</p>
-        <h3 class="stage-title">Learning <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span>Humanoid</h3>
-        <p>Task planning and skill sequencing. Teams integrate skills into coordinated behaviors, rehearse, and present both humanoids at the public showcase on January 29.</p>
-      </li>
-    </ol>
-    <div class="columns">
-      <div>
-        <h3>How the course works</h3>
-        <p>Four weeks is enough because the course is a guided tour of the whole stack, not a deep dive into any one field. Each session&#39;s lecture covers only the concepts needed for that session&#39;s hands-on work, hardware arrives as prepared kits with prefabricated parts and preflashed electronics, and software comes as fill-in-the-blank scaffolds with pretrained policies.</p>
-<p>Each roughly three-hour session combines 20–40 minutes of lecture and demonstration, 90–120 minutes of guided hands-on work, and the remaining time for testing, debugging, and discussion. All sessions take place in the same lab, with additional open lab time for assembly, testing, and integration.</p>
-<p>Students work in six teams of two to four. Every student completes an individual actuator; teams share responsibility for humanoid assembly, software development, and testing, and responsibilities may shift as the course progresses. Activities include four weekly assignments, lab participation, and the final showcase. No academic credit or formal grade is awarded.</p>
+    <dl class="offering-facts"><div><dt>When</dt><dd>Jan 4–29, 2027 · In-person</dd></div>
+<div><dt>Orientation</dt><dd>Mon, Jan 4 · 1–4 pm (required)</dd></div></dl>
+    <section class="weekly-hours" id="schedule-title" aria-labelledby="iap-2027-weekly-hours">
+      <h3 id="iap-2027-weekly-hours" tabindex="-1">Weekly hours</h3>
+      <dl><div><dt>Week 1</dt><dd><span>Mon–Fri · 1–4 pm</span><span>Sat, Jan 9 · Showcase &amp; office hours (optional)</span></dd></div>
+<div><dt>Weeks 2–4</dt><dd><span>Tue &amp; Thurs · 1–2:30 pm</span><span>Fri labs, Jan 15 &amp; 22 · 1–4 pm</span><span>Sat, Jan 23 · Office hours (optional)</span></dd></div>
+<div><dt>Demo Day</dt><dd><span>Fri, Jan 29</span></dd></div></dl>
+      <p>30 hours &amp; Demo Day.</p>
+    </section>
+  </section>
       </div>
-      <div>
-        <h3>Outcomes and expectations</h3>
-        <p>The course ends with a public showcase on January 29 featuring both humanoid platforms: student-built actuators, Berkeley Humanoid Lite walking and skills, the Metal2Humanoid walking and skills, and six team presentations with live or recorded demonstrations and lessons learned.</p>
-<p>Milestones are targets, not promises. Assembling the full Metal2Humanoid and getting it walking by the end of Week 2 is ambitious; walking validation may extend into Week 3, and live demonstrations at the showcase depend on robot readiness and safety approval. Simulation and pretrained policies keep the software curriculum moving regardless of hardware delays, and every team prepares a recorded or simulated backup.</p>
-<p>Builds are shared team builds. Each student keeps the experience of building and testing an actuator; the robots and kits stay with the course for future offerings and community builds.</p>
-      </div>
+      <figure class="walking-figure">
+        <video class="walking-video" width="344" height="430" controls playsinline preload="none" poster="assets/img/roboto-origin-walk-portrait.jpg" aria-label="Roboto Origin walks across a blue checkered floor in MuJoCo, seen from a three-quarter side view." aria-describedby="walking-credit">
+      <source src="assets/video/roboto-origin-walk-portrait.mp4" type="video/mp4"><a href="assets/video/roboto-origin-walk-portrait.mp4">Download the video</a></video>
+        <figcaption id="walking-credit"><strong>Humanoid example walking in simulation</strong>
+          <span>Students will build a different humanoid design.</span>
+          <span><a href="assets/video/roboto-origin-walk-portrait.mp4">Simulation video</a> by Willie McClinton. Model by RoboParty (<a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>).</span>
+        </figcaption>
+      </figure>
     </div>
-    <h3>Course goals</h3>
-    <ol class="objectives">
-      <li>Individually assemble, calibrate, and test a functional actuator.</li>
-<li>Demonstrate coordinated actuator control through a prepared Berkeley Humanoid Lite by the end of Week 1.</li>
-<li>Assemble and commission the full Metal2Humanoid, targeting walking by the end of Week 2.</li>
-<li>Develop and evaluate locomotion, manipulation, and other robot skills.</li>
-<li>Integrate learned and programmed skills into coordinated robot behaviors.</li>
-<li>Present the work at a public final showcase featuring both humanoid platforms.</li>
-    </ol>
-    <h3>Milestones by week</h3>
-    <dl class="milestones">
-      <div><dt>Week 1 · Earth</dt><dd>20 student-built actuators; a walking demonstration using student-built hardware.</dd></div>
-<div><dt>Week 2 · Water</dt><dd>One assembled Metal2Humanoid; commissioning and initial walking tests (validation may continue into Week 3).</dd></div>
-<div><dt>Week 3 · Fire</dt><dd>Six team-developed robot skills; locomotion and imitation-learning experiments; initial hardware deployment.</dd></div>
-<div><dt>Week 4 · Air</dt><dd>Integrated skills and planning; demonstrations of both humanoids; six team presentations; the public showcase on January 29.</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="section" id="schedule" aria-labelledby="schedule-title">
-  <div class="wrap">
-    <h2 id="schedule-title">Schedule</h2>
-    <div class="meeting-times">
-      <dl class="meetings">
-        <div><dt>Sessions</dt><dd>Tuesdays, Thursdays, and Fridays, about 3 hours each<br><span class="muted">12 sessions, January 5–29 (days tentative; times to be set)</span></dd></div>
-<div><dt>Open lab</dt><dd>Additional supervised lab time as needed<br><span class="muted">For assembly, testing, and integration</span></dd></div>
-<div><dt>Showcase</dt><dd>Friday, January 29, 2027<br><span class="muted">Public, invited audience; larger venue to be confirmed</span></dd></div>
-        <div><dt>Location</dt><dd>One primary robotics lab for all sessions, to be confirmed.</dd></div>
-      </dl>
-      <p class="muted small">About 36 scheduled hours across 12 sessions, plus open lab time and four weekly assignments. Times are America/New_York. Days are tentative and clock times are not yet set; the split of topics between sessions is provisional. Each session combines 20–40 minutes of lecture and demonstration, 90–120 minutes of guided hands-on work, and time for testing, debugging, and discussion.</p>
-    </div>
-    <article class="week" id="week-1" aria-labelledby="week-1-title">
-  <h3 id="week-1-title"><span class="week-num">Week 1 · Earth</span> Motors, gearboxes, and actuators <span class="week-dates">January 4–8</span></h3>
-  <p class="week-goal"><strong>Goal:</strong> Every student builds an actuator, and the class demonstrates coordinated walking motion using student-built actuators.</p>
-  <table class="schedule">
-    <thead><tr><th scope="col">Date</th><th scope="col">Session</th><th scope="col">Lecture and lab</th><th scope="col">Materials</th></tr></thead>
-    <tbody>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-05">Tue, Jan 5</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 1</span><span class="session-title">Motor fundamentals and actuator architecture</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>BLDC motors: torque, speed, current, and power</li><li>Motor drivers and electrical safety</li><li>Actuator design and mechanical interfaces</li><li>Introduction to the Berkeley Humanoid Lite actuators</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Inspect actuator components and explore motor characteristics</li><li>Run a Python motor-modeling notebook</li><li>Begin individual actuator assembly</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-07">Thu, Jan 7</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 2</span><span class="session-title">Gearboxes, encoders, and feedback control</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Cycloidal gearboxes</li><li>Bearings, shafts, and mechanical tolerances</li><li>Encoders and position sensing</li><li>PID control and calibration</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Complete individual actuator assembly; install prepared electronics and wiring</li><li>Inspect mechanical alignment</li><li>Calibrate and test actuators; implement basic position control</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-08">Fri, Jan 8</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 3</span><span class="session-title">Actuator control and walking demonstration</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Coordinated joint motion and joint synchronization</li><li>Trajectory generation</li><li>Basic gait patterns</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Finish actuator testing and measure actuator performance</li><li>Integrate selected student-built actuators into a prepared BHL-like walking mechanism</li><li>Execute coordinated joint trajectories and demonstrate walking motion</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment">
-        <th scope="row">Assignment</th>
-        <td colspan="3" data-label="Assignment"><span class="session-title">Model a motor and plot its torque–speed curve</span> <span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment milestone">
-        <th scope="row">Milestone</th>
-        <td colspan="3" data-label="Milestone"><ul class="topics"><li>20 student-built actuators</li><li>One walking demonstration using student-built actuators</li></ul></td>
-      </tr>
-    </tbody>
-  </table>
-</article>
-<article class="week" id="week-2" aria-labelledby="week-2-title">
-  <h3 id="week-2-title"><span class="week-num">Week 2 · Water</span> Kinematics, dynamics, and humanoid assembly <span class="week-dates">January 11–15</span></h3>
-  <p class="week-goal"><strong>Goal:</strong> Assemble and commission the full Metal2Humanoid, targeting walking by Friday. Remaining walking validation may extend into Week 3.</p>
-  <table class="schedule">
-    <thead><tr><th scope="col">Date</th><th scope="col">Session</th><th scope="col">Lecture and lab</th><th scope="col">Materials</th></tr></thead>
-    <tbody>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-12">Tue, Jan 12</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 4</span><span class="session-title">Robot modeling, kinematics, and assembly</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Degrees of freedom and joint configurations</li><li>Forward and inverse kinematics; coordinate frames</li><li>URDF and robot modeling</li><li>Humanoid mechanical architecture</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Explore the robot simulation and URDF</li><li>Begin assembly of assigned subsystems: left leg, right leg, left arm, right arm, torso, and system integration</li><li>Install actuators, brackets, and links; inspect alignment and joint limits against the CAD</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-14">Thu, Jan 14</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 5</span><span class="session-title">Dynamics, balance, and robot commissioning</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Robot dynamics; center of mass and stability</li><li>Joint-level feedback control and trajectory generation</li><li>Walking controllers</li><li>Power, communications, and safety</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Continue mechanical assembly; connect prepared wiring and communication interfaces</li><li>Verify joint IDs and configurations; test joints and limbs independently</li><li>Perform supported-motion tests and load pretrained controllers</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-15">Fri, Jan 15</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 6</span><span class="session-title">Whole-body integration and walking</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Whole-body coordination; balance and locomotion control</li><li>Sim-to-real differences</li><li>Debugging mechanical and control failures</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Complete humanoid integration; validate joint configurations and communication</li><li>Supported standing and walking tests; supervised walking attempts</li><li>Record and resolve integration issues</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment">
-        <th scope="row">Assignment</th>
-        <td colspan="3" data-label="Assignment"><span class="session-title">Implement forward and inverse kinematics and basic end-effector motion</span> <span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment milestone">
-        <th scope="row">Milestone</th>
-        <td colspan="3" data-label="Milestone"><ul class="topics"><li>One assembled Metal2Humanoid with subsystem and safety checks complete</li><li>Supported standing and walking tests; walking demonstration targeted by the end of the week (validation may continue into Week 3)</li></ul></td>
-      </tr>
-    </tbody>
-  </table>
-</article>
-<article class="week" id="week-3" aria-labelledby="week-3-title">
-  <h3 id="week-3-title"><span class="week-num">Week 3 · Fire</span> Robot learning and skills <span class="week-dates">January 18–22</span></h3>
-  <p class="week-goal"><strong>Goal:</strong> Develop robot skills in simulation and deploy them to the humanoids where feasible. Skills work starts on schedule even if hardware debugging continues.</p>
-  <table class="schedule">
-    <thead><tr><th scope="col">Date</th><th scope="col">Session</th><th scope="col">Lecture and lab</th><th scope="col">Materials</th></tr></thead>
-    <tbody>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-19">Tue, Jan 19</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 7</span><span class="session-title">Reinforcement learning and locomotion</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Markov decision processes; reinforcement learning and PPO</li><li>Reward design and locomotion training</li><li>Policy evaluation</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Run humanoid locomotion simulations and evaluate pretrained walking policies</li><li>Modify rewards and controller parameters; train or fine-tune a policy</li><li>Compare simulated and physical performance; continue walking validation if needed</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-21">Thu, Jan 21</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 8</span><span class="session-title">Imitation learning and sim-to-real</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Behavior cloning and demonstration datasets</li><li>Diffusion policies and vision-language-action models</li><li>Domain randomization and sim-to-real transfer</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Collect or inspect demonstration data; train or adapt a simple imitation-learning policy</li><li>Test skills in simulation; deploy selected behaviors to hardware where feasible</li><li>Compare learned and programmed behaviors</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-22">Fri, Jan 22</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 9</span><span class="session-title">Robot skills development</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Skill interfaces; preconditions and termination conditions</li><li>Success and failure detection; execution monitoring</li><li>Reusable robot behaviors</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Each team develops a skill, such as balancing, walking to a target, turning, reaching, gestures, simple manipulation, or recovery</li><li>Test in simulation and deploy feasible skills to hardware; evaluate reliability</li><li>Integrate skills into a shared library and select showcase demonstrations</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment">
-        <th scope="row">Assignment</th>
-        <td colspan="3" data-label="Assignment"><span class="session-title">Train or fine-tune a locomotion policy and evaluate its performance</span> <span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment milestone">
-        <th scope="row">Milestone</th>
-        <td colspan="3" data-label="Milestone"><ul class="topics"><li>Walking validated or actively refined</li><li>Six team-developed skills, with initial deployment to hardware and a shared skill library</li></ul></td>
-      </tr>
-    </tbody>
-  </table>
-</article>
-<article class="week" id="week-4" aria-labelledby="week-4-title">
-  <h3 id="week-4-title"><span class="week-num">Week 4 · Air</span> Planning, integration, and showcase <span class="week-dates">January 25–29</span></h3>
-  <p class="week-goal"><strong>Goal:</strong> Combine skills into coordinated behaviors and demonstrate the two humanoids at a public event.</p>
-  <table class="schedule">
-    <thead><tr><th scope="col">Date</th><th scope="col">Session</th><th scope="col">Lecture and lab</th><th scope="col">Materials</th></tr></thead>
-    <tbody>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-26">Tue, Jan 26</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 10</span><span class="session-title">Robot skills and task planning</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Hierarchical robot control; predicates and abstract states</li><li>Preconditions, effects, and symbolic planning</li><li>Skill sequencing and task and motion planning</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Implement a basic task planner; define skill preconditions and effects</li><li>Sequence multiple skills; test execution and recovery</li><li>Connect planners to the shared skill library</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-session">
-        <td data-label="Date"><time datetime="2027-01-28">Thu, Jan 28</time></td>
-        <td data-label="Session"><span class="pill pill-session">Session 11</span><span class="session-title">Task and motion planning and final integration</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Lecture</p><ul class="topics"><li>Geometric constraints and motion planning</li><li>Bilevel planning and learned skill integration</li><li>Robust execution</li></ul><p class="cell-label">Lab</p><ul class="topics"><li>Integrate team-developed skills and test complete demonstrations</li><li>Validate hardware and software interfaces; complete safety checks</li><li>Rehearse presentations and prepare backup demonstrations</li></ul></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="session session-showcase">
-        <td data-label="Date"><time datetime="2027-01-29">Fri, Jan 29</time></td>
-        <td data-label="Session"><span class="pill pill-showcase">Showcase</span><span class="session-title">Metal2Humanoid public showcase</span></td>
-        <td data-label="Lecture and lab"><p class="cell-label">Program</p><ul class="topics"><li>Introduction to Metal2Humanoid and the student-built actuators</li><li>Berkeley Humanoid Lite walking and skills demonstration</li><li>Metal2Humanoid walking and skills demonstration</li><li>Six team presentations: contribution, hardware or software developed, live or recorded demonstration, results and lessons learned</li><li>Interactive demonstrations where safe; closing discussion and networking</li></ul><p class="cell-note">Held in a larger venue with an invited audience. Live demonstrations depend on robot readiness and safety approval; recorded and simulation backups are prepared.</p></td>
-        <td data-label="Materials"><span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment">
-        <th scope="row">Assignment</th>
-        <td colspan="3" data-label="Assignment"><span class="session-title">Implement skill sequencing or a simple task-and-motion planner</span> <span class="status status-coming">Coming soon</span></td>
-      </tr>
-<tr class="assignment milestone">
-        <th scope="row">Milestone</th>
-        <td colspan="3" data-label="Milestone"><ul class="topics"><li>Two humanoid platforms demonstrated</li><li>Integrated robot skills and planning; six team presentations</li><li>One public showcase on January 29</li></ul></td>
-      </tr>
-    </tbody>
-  </table>
-</article>
-  </div>
-</section>
-<section class="section" id="materials" aria-labelledby="materials-title">
-  <div class="wrap">
-    <h2 id="materials-title">Course materials</h2>
-    <p>Materials are posted here as they are released. Items marked “coming soon” are being prepared by the teaching team. Third-party resources are credited to their authors and are not Metal2Humanoid course materials.</p>
-    <div class="resource-groups">
-      <div class="resource-group">
-        <h3>Course plan and syllabus</h3>
-        <ul class="resources"><li class="resource">
-      <a class="resource-title" href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf" download>Metal2Humanoid IAP 2027 course plan (PDF)</a> <span class="status status-available">Available</span>
-      <p class="resource-note">Sessions, milestones, kits, preparation, and contingencies. Updated November 2026; details marked provisional may change.</p>
-      
-    </li>
-<li class="resource">
-      <a class="resource-title" href="assets/docs/Metal2Humanoid_IAP_2027_Syllabus.pdf" download>Original proposal syllabus, October 2026 (PDF)</a> <span class="status status-available">Available</span>
-      <p class="resource-note">The two-page syllabus submitted with the IAP proposal. Where it differs from the course plan, the plan is current.</p>
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>Lecture notes and slides</h3>
-        <ul class="resources"><li class="resource">
-      <span class="resource-title">Slides and notes for the twelve sessions</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Posted in the schedule before each session.</p>
-      
-    </li>
-<li class="resource">
-      <span class="resource-title">Lecture briefs and reading list (eight lectures)</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Goals, content, what each assignment needs from the lecture, demos and reading. Link goes live when the course repository update is published.</p>
-      
-    </li>
-<li class="resource">
-      <a class="resource-title" href="https://github.com/hbrnetwork/metal2humanoid/tree/main/material/notes" rel="noopener">Course wiki: lesson notes by topic <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-available">Available</span>
-      <p class="resource-note">Background reading (motors, actuators, kinematics, planning, reinforcement learning, systems).</p>
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>Lab instructions</h3>
-        <ul class="resources"><li class="resource">
-      <span class="resource-title">Lab guides for the twelve sessions</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Actuator assembly and testing, humanoid subsystem assembly and commissioning, skills development, planning, and showcase preparation.</p>
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>Python notebooks and code</h3>
-        <ul class="resources"><li class="resource">
-      <a class="resource-title" href="https://github.com/hbrnetwork/metal2humanoid" rel="noopener">Course repository on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-in-progress">In progress</span>
-      <p class="resource-note">Open curriculum repository with robot embodiment files, the locomotion scaffold, notes and the IAP assignments.</p>
-      
-    </li>
-<li class="resource">
-      <span class="resource-title">Assignment notebooks (four weekly assignments)</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Scaffolded, fill-in-the-blank Python notebooks; run locally or in Google Colab (links in the folder README). Link goes live when the course repository update is published.</p>
-      
-    </li>
-<li class="resource">
-      <span class="resource-title">Technical report template</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Link goes live when the course repository update is published.</p>
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>Hardware assembly guides</h3>
-        <ul class="resources"><li class="resource">
-      <a class="resource-title" href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware" rel="noopener">Berkeley Humanoid Lite: getting started with hardware <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-external">External resource</span>
-      
-      <p class="resource-note">Source: Berkeley Humanoid Lite project documentation</p>
-    </li>
-<li class="resource">
-      <a class="resource-title" href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/building-the-actuator" rel="noopener">Berkeley Humanoid Lite: building the actuator <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-external">External resource</span>
-      
-      <p class="resource-note">Source: Berkeley Humanoid Lite project documentation</p>
-    </li>
-<li class="resource">
-      <span class="resource-title">Course-specific assembly notes and kit checklists</span> <span class="status status-coming">Coming soon</span>
-      
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>CAD and bill of materials</h3>
-        <ul class="resources"><li class="resource">
-      <a class="resource-title" href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/materials-and-parts-bom" rel="noopener">Berkeley Humanoid Lite: materials and parts (BOM) <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-external">External resource</span>
-      
-      <p class="resource-note">Source: Berkeley Humanoid Lite project documentation</p>
-    </li>
-<li class="resource">
-      <a class="resource-title" href="https://berkeley-humanoid-lite.gitbook.io/docs/releases" rel="noopener">Berkeley Humanoid Lite: releases (CAD and 3D-print files) <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-external">External resource</span>
-      
-      <p class="resource-note">Source: Berkeley Humanoid Lite project; hardware files are released under CC BY-SA 4.0</p>
-    </li>
-<li class="resource">
-      <span class="resource-title">Course kit bill of materials</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Published once the kit is finalized.</p>
-      
-    </li></ul>
-      </div>
-<div class="resource-group">
-        <h3>Simulation setup</h3>
-        <ul class="resources"><li class="resource">
-      <span class="resource-title">Simulation environment setup guide</span> <span class="status status-coming">Coming soon</span>
-      <p class="resource-note">Python with MuJoCo and PyTorch; the notebooks also run in Google Colab. Link goes live when the course repository update is published.</p>
-      
-    </li>
-<li class="resource">
-      <a class="resource-title" href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/training-environment" rel="noopener">Berkeley Humanoid Lite: training environment <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <span class="status status-external">External resource</span>
-      
-      <p class="resource-note">Source: Berkeley Humanoid Lite project documentation</p>
-    </li></ul>
-      </div>
-    </div>
-    <aside class="platform has-media" aria-labelledby="platform-title">
-      <figure class="platform-figure"><video class="platform-media" controls muted loop playsinline preload="none" poster="assets/img/bhl-turntable-poster.jpg" width="960" height="720" aria-label="Turntable render of the Berkeley Humanoid Lite robot model rotating through a full turn.">
-        <source src="assets/video/bhl-turntable.mp4" type="video/mp4">
-        <a href="assets/video/bhl-turntable.mp4">Download the video</a>
-      </video><figcaption>Turntable of the Berkeley Humanoid Lite model the course platform is derived from, rendered from the published robot description (CC BY-SA 4.0).</figcaption></figure>
-      <div class="platform-body">
-      <h3 id="platform-title">Two platforms</h3>
-      <p>Week 1 uses Berkeley Humanoid Lite, an open-source humanoid from the Hybrid Robotics group at UC Berkeley with modular 3D-printed cycloidal actuators, as the actuator and introductory platform: every student builds a BHL-style actuator, and a prepared BHL-like mechanism walks on student-built actuators by Friday. From Week 2 the course moves to the Metal2Humanoid, a larger custom humanoid (provisionally 26 actuated joints) assembled and commissioned by the six teams. Its CAD and actuator selection are being finalized before January. Berkeley Humanoid Lite&#39;s software is MIT-licensed and its hardware files are CC BY-SA 4.0.</p>
-      <p class="inline-links"><a href="https://lite.berkeley-humanoid.org/" rel="noopener">Project website <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://berkeley-humanoid-lite.gitbook.io/docs" rel="noopener">Documentation <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://github.com/HybridRobotics/Berkeley-Humanoid-Lite" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://arxiv.org/abs/2504.17249" rel="noopener">Paper (arXiv:2504.17249) <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-      </div>
-    </aside>
-  </div>
-</section>
-<section class="section" id="team" aria-labelledby="team-title">
-  <div class="wrap">
-    <h2 id="team-title">Team</h2>
-    <h3>MIT team</h3>
-    <ul class="people"><li class="person">
-  <img class="avatar" src="assets/img/people/ben-zandonati.jpg" alt="" width="64" height="64" loading="lazy">
-  <div class="person-body">
-    <h4 class="person-name">Ben Zandonati</h4>
-    <p class="person-affiliation">MIT EECS</p>
-    <p class="person-role">Co-instructor; curriculum development and robotics instruction</p>
-    <p class="person-links"><a href="mailto:bzando@mit.edu">bzando@mit.edu</a></p>
-  </div>
-</li>
-<li class="person">
-  <img class="avatar" src="assets/img/people/willie-mcclinton.jpg" alt="" width="64" height="64" loading="lazy">
-  <div class="person-body">
-    <h4 class="person-name"><a href="https://wmcclinton.github.io/" rel="noopener">Willie McClinton</a></h4>
-    <p class="person-affiliation">Adjunct (Visiting) Faculty, Department of Electrical and Computer Engineering, University of Miami; MIT alumnus (2026)</p>
-    <p class="person-role">Co-instructor; course proposer</p>
-    <p class="person-links"><a href="https://wmcclinton.github.io/" rel="noopener">Website</a> <span aria-hidden="true">·</span> <a href="https://github.com/wmcclinton" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/wbm3/" rel="noopener">LinkedIn</a> <span aria-hidden="true">·</span> <a href="mailto:wbm3@mit.edu">wbm3@mit.edu</a></p>
-  </div>
-</li>
-<li class="person">
-  <img class="avatar" src="assets/img/people/seth-robles.jpg" alt="" width="64" height="64" loading="lazy">
-  <div class="person-body">
-    <h4 class="person-name">Seth Robles</h4>
-    <p class="person-affiliation">MIT</p>
-    <p class="person-role">Co-instructor; laboratory teaching assistant</p>
-    <p class="person-links"><a href="https://engineering.mit.edu/people/seth-robles" rel="noopener">MIT profile</a> <span aria-hidden="true">·</span> <a href="mailto:sirobles@mit.edu">sirobles@mit.edu</a></p>
-  </div>
-</li></ul>
-    <h3>Faculty sponsor</h3>
-    <ul class="people"><li class="person">
-  <img class="avatar" src="assets/img/people/tomas-lozano-perez.jpg" alt="" width="64" height="64" loading="lazy">
-  <div class="person-body">
-    <h4 class="person-name"><a href="https://people.csail.mit.edu/tlp/" rel="noopener">Tomás Lozano-Pérez</a></h4>
-    <p class="person-affiliation">MIT EECS</p>
-    <p class="person-role">Faculty sponsor</p>
-    <p class="person-links"><a href="https://people.csail.mit.edu/tlp/" rel="noopener">Website</a></p>
-  </div>
-</li></ul>
-    <p class="muted small">Faculty sponsorship of the IAP proposal is an academic role, separate from the financial and in-kind support described on the sponsor page.</p>
-    <h3>Community contributors</h3>
-    <p>Metal2Humanoid grows out of the Homebrew Robotics Network, whose members contribute hardware design, builds, documentation, testing, and teaching. HBRN hardware contributors lead the robot design and the Week 1 actuator materials.</p>
-    <ul class="people"><li class="person">
-  <span class="avatar avatar-initials" aria-hidden="true">JK</span>
-  <div class="person-body">
-    <h4 class="person-name">James Kim <span class="person-handle">@clauses</span></h4>
-    <p class="person-affiliation">Independent robotics consultant; Berkeley alumnus</p>
-    <p class="person-role">Hardware design lead; Week 1 actuator assignment and hands-on lab</p>
-    <p class="person-links"><a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Discord</a></p>
-  </div>
-</li>
-<li class="person">
-  <span class="avatar avatar-initials" aria-hidden="true">RB</span>
-  <div class="person-body">
-    <h4 class="person-name">Rob Britton</h4>
-    <p class="person-affiliation">Fractional CTO; Founder and CEO, Sovernus</p>
-    <p class="person-role">Homebrew Robotics Network contributor</p>
-    <p class="person-links"><a href="https://www.linkedin.com/in/rob-britton-013856141/" rel="noopener">LinkedIn</a></p>
-  </div>
-</li></ul>
-    <p>Want to contribute? Join the HBRN Discord and introduce yourself. <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Join the HBRN Discord <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-  </div>
-</section>
-<section class="section" id="progress" aria-labelledby="progress-title">
-  <div class="wrap">
-    <h2 id="progress-title">Progress</h2>
-    <p>What has been built so far, with honest status labels. Entries are added as results are documented; every photo or video carries a caption and attribution. Simulation results are labeled as simulation.</p>
-    <ul class="legend" aria-label="Status labels">
-      <li><span class="status status-demonstrated">Demonstrated</span> <span class="muted">Shown working, with evidence linked here.</span></li>
-<li><span class="status status-in-progress">In progress</span> <span class="muted">Underway; results reported by the team but not yet documented here.</span></li>
-<li><span class="status status-goal">Goal</span> <span class="muted">Planned or aspirational; not yet started or not guaranteed.</span></li>
+    <section id="learn" class="course-guide" aria-labelledby="learn-title">
+    <header>
+      <h2 id="learn-title">What you’ll build</h2>
+      <nav class="course-links guide-links" aria-label="Course resources">
+        <a href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf">Course plan (PDF)</a> <a href="#materials">Notes &amp; code</a> <a href="#progress">Builds &amp; demos</a>
+      </nav>
+    </header>
+    <div class="guide-weeks"><details id="week-1" open>
+      <summary id="week-1-title">Week 1 · Actuator design hackathon</summary>
+      <ul role="list" class="guide-days"><li><time datetime="2027-01-04">Mon, Jan 4</time><span class="guide-dash" aria-hidden="true">—</span><span>Orientation (required), hardware introduction and team formation. Metal2Actuator hackathon begins.</span></li>
+<li><time datetime="2027-01-05">Tue, Jan 5</time><span class="guide-dash" aria-hidden="true">—</span><span>Motors and actuators lecture.</span></li>
+<li><time datetime="2027-01-06">Wed, Jan 6</time><span class="guide-dash" aria-hidden="true">—</span><span>Open lab for building and testing actuator designs.</span></li>
+<li><time datetime="2027-01-07">Thu, Jan 7</time><span class="guide-dash" aria-hidden="true">—</span><span>Actuators and humanoids lecture, then open lab.</span></li>
+<li><time datetime="2027-01-08">Fri, Jan 8</time><span class="guide-dash" aria-hidden="true">—</span><span>Final day of hackathon. Actuators tested to meet spec go into the humanoid build.</span></li>
+<li><time datetime="2027-01-09">Sat, Jan 9</time><span class="guide-dash" aria-hidden="true">—</span><span>Showcase &amp; office hours (optional).</span></li></ul>
+      <a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb" rel="noopener" class="week-exercise">Motor control notebook</a>
+    </details>
+<details id="week-2">
+      <summary id="week-2-title">Week 2 · Humanoid assembly</summary>
+      <ul role="list" class="guide-days"><li><time datetime="2027-01-12">Tue, Jan 12</time><span class="guide-dash" aria-hidden="true">—</span><span>Robot motion in simulation.</span></li>
+<li><time datetime="2027-01-14">Thu, Jan 14</time><span class="guide-dash" aria-hidden="true">—</span><span>How joint angles determine where a robot’s foot lands.</span></li>
+<li><time datetime="2027-01-15">Fri, Jan 15</time><span class="guide-dash" aria-hidden="true">—</span><span>Teams bring the arms, legs and torso together on the shared humanoid.</span></li></ul>
+      <a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw2_limb_kinematics.ipynb" rel="noopener" class="week-exercise">Kinematics notebook</a>
+    </details>
+<details id="week-3">
+      <summary id="week-3-title">Week 3 · Robot learning and skills</summary>
+      <ul role="list" class="guide-days"><li><time datetime="2027-01-19">Tue, Jan 19</time><span class="guide-dash" aria-hidden="true">—</span><span>How robots learn movements in simulation.</span></li>
+<li><time datetime="2027-01-21">Thu, Jan 21</time><span class="guide-dash" aria-hidden="true">—</span><span>Sim2Sim2Real: Moving a skill from simulation to hardware.</span></li>
+<li><time datetime="2027-01-22">Fri, Jan 22</time><span class="guide-dash" aria-hidden="true">—</span><span>Train and test robot skills in teams.</span></li>
+<li><time datetime="2027-01-23">Sat, Jan 23</time><span class="guide-dash" aria-hidden="true">—</span><span>Office hours (optional).</span></li></ul>
+      <a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw3_locomotion_policy.ipynb" rel="noopener" class="week-exercise">Locomotion policy notebook</a>
+    </details>
+<details id="week-4">
+      <summary id="week-4-title">Week 4 · Demo Day</summary>
+      <ul role="list" class="guide-days"><li><time datetime="2027-01-26">Tue, Jan 26</time><span class="guide-dash" aria-hidden="true">—</span><span>Humanoid robots in real-world applications.</span></li>
+<li><time datetime="2027-01-28">Thu, Jan 28</time><span class="guide-dash" aria-hidden="true">—</span><span>Final class and guest lectures.</span></li>
+<li><time datetime="2027-01-29">Fri, Jan 29</time><span class="guide-dash" aria-hidden="true">—</span><span>Demo day. Show off the hardware you built and what the robot can do!</span></li></ul>
+      <a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw4_skill_sequencing.ipynb" rel="noopener" class="week-exercise">Skill sequencing notebook</a>
+    </details></div>
+  </section>
+  </section>
+    <section class="course-panel course-overview" id="overview" aria-labelledby="overview-title">
+    <p class="course-eyebrow">Independent community course</p>
+    <h1 id="overview-title" tabindex="-1">From actuators to humanoids</h1>
+    <p>Teams build on individual actuator designs to assemble a shared humanoid. They develop robot skills in simulation and test how joints move together on hardware.</p>
+    <ul class="community-paths" aria-label="Ways to participate">
+      <li><h2>Join a course</h2><a href="#january">View Jan ’27 MIT</a><p>Other locations planned</p></li>
+      <li><h2>Adapt or run a course</h2>
+        <p>Use the teaching notes with a university, hobby group, online community, or company hackathon.</p>
+        <div class="course-links"><a href="https://github.com/hbrnetwork/metal2humanoid/tree/main/material/notes" rel="noopener">Read the teaching notes</a> <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Coordinate with the organizers</a></div></li>
+      <li id="hbrn"><h2 id="hbrn-title">Find people to build with</h2>
+        <p>Meet independent builders, share a project, or find a collaborator outside a course.</p>
+        <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Meet builders on HBRN Discord</a></li>
+      <li><h2>Build or modify the hardware</h2><p>Parts kit not yet available.</p>
+        <a href="https://github.com/hbrnetwork/metal2humanoid/tree/main/embodiments" rel="noopener">Robot models for simulation</a></li>
     </ul>
-    <ol class="progress-list">
-      <li class="progress-entry" id="um-pilot-legs">
-        
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-in-progress">In progress</span> <span class="muted">Reported October 2026</span></p>
-          <h3 class="progress-title">Pilot build: Berkeley Humanoid Lite legs, standing</h3>
-          <p>At the University of Miami, undergraduate students Ahmed and Zara assembled Berkeley Humanoid Lite legs under Willie McClinton’s supervision. The prototype is standing; walking remains under development.</p>
-          <p class="muted small">Reported pilot status from the course organizers. Photographs and test video will be added once documented.</p>
-          <p class="attribution">University of Miami pilot, supervised by Willie McClinton.</p>
-        </div>
-      </li>
-<li class="progress-entry has-media" id="sim-bhl-walk">
-        <figure class="progress-figure"><video class="progress-media" controls muted loop playsinline preload="none" poster="assets/img/bhl-walk-poster.jpg" width="640" height="438" aria-label="Simulated Berkeley Humanoid Lite walking forward on a checkered floor in MuJoCo.">
-        <source src="assets/video/bhl-walk.mp4" type="video/mp4">
-        <a href="assets/video/bhl-walk.mp4">Download the video</a>
-      </video><figcaption class="visually-hidden">Simulation: walking policy on the Berkeley Humanoid Lite model</figcaption></figure>
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-demonstrated">Demonstrated</span> <span class="status status-tag">Simulation</span> <span class="muted">October 2026</span></p>
-          <h3 class="progress-title">Simulation: walking policy on the Berkeley Humanoid Lite model</h3>
-          <p>A reinforcement-learning walking policy (PPO) trained in MuJoCo on the Berkeley Humanoid Lite model, following a forward velocity command. The policy outputs joint-position targets at 50 Hz to a PD controller, the same interface a real motor driver exposes. Simulation only; no hardware result is implied.</p>
-          
-          <p class="attribution">Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</p>
-        </div>
-      </li>
-<li class="progress-entry has-media" id="sim-bhl-stand">
-        <figure class="progress-figure"><video class="progress-media" controls muted loop playsinline preload="none" poster="assets/img/bhl-stand-poster.jpg" width="640" height="438" aria-label="Simulated Berkeley Humanoid Lite standing upright on a checkered floor in MuJoCo.">
-        <source src="assets/video/bhl-stand.mp4" type="video/mp4">
-        <a href="assets/video/bhl-stand.mp4">Download the video</a>
-      </video><figcaption class="visually-hidden">Simulation: standing policy on the Berkeley Humanoid Lite model</figcaption></figure>
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-demonstrated">Demonstrated</span> <span class="status status-tag">Simulation</span> <span class="muted">October 2026</span></p>
-          <h3 class="progress-title">Simulation: standing policy on the Berkeley Humanoid Lite model</h3>
-          <p>A PPO standing policy trained in MuJoCo on the Berkeley Humanoid Lite model, using only observations a real robot can measure: IMU angular velocity, gravity direction, joint positions and velocities, and the previous action. This is the scaffolded setup the Week 3 assignment builds on. Simulation only.</p>
-          
-          <p class="attribution">Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</p>
-        </div>
-      </li>
-<li class="progress-entry has-media" id="metal2humanoid-robot">
-        <figure class="progress-figure"><img class="progress-media" src="assets/img/v1-silhouette.svg" alt="Gray humanoid silhouette with a large question mark: the Metal2Humanoid design is being finalized and has not been published yet." width="480" height="320" loading="lazy" decoding="async"><figcaption class="visually-hidden">The Metal2Humanoid: the course&#39;s custom humanoid, design being finalized</figcaption></figure>
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-in-progress">In progress</span> <span class="muted">Design in progress, November 2026</span></p>
-          <h3 class="progress-title">The Metal2Humanoid: the course&#39;s custom humanoid, design being finalized</h3>
-          <p>A larger custom humanoid, provisionally 26 actuated joints (six hip, two waist, two neck, three per leg below the hip, and five per arm), assembled and commissioned by the six student teams in Week 2, with walking targeted by the end of that week. CAD and actuator selection are being finalized now, and a hardware partner can still shape the actuator choice. The silhouette stands in until the design is frozen.</p>
-          
-          <p class="attribution">Homebrew Robotics Network hardware contributors and the course team.</p>
-        </div>
-      </li>
-<li class="progress-entry" id="kit-prep">
-        
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-goal">Goal</span> <span class="muted">November–December 2026</span></p>
-          <h3 class="progress-title">Before January: the critical path</h3>
-          <p>Freeze the actuator and humanoid designs and confirm the bill of materials; procure 20 individual actuator kits plus spares; fabricate mechanical parts and prepare electronics, wiring, and firmware; build and validate the Week 1 walking mechanism; prepare and test the humanoid subsystems, power, communications, and walking controllers; prepare notebooks, simulation environments, pretrained checkpoints, and the shared skill interfaces; reserve the lab and the showcase venue; and rehearse every major lab activity.</p>
-          
-          <p class="attribution">Metal2Humanoid course team.</p>
-        </div>
-      </li>
-<li class="progress-entry" id="stretch-goals">
-        
-        <div class="progress-body">
-          <p class="progress-meta"><span class="status status-goal">Goal</span> <span class="muted">IAP 2027</span></p>
-          <h3 class="progress-title">Stretch goals: untethered walking and manipulation</h3>
-          <p>Successful untethered walking and manipulation are stretch goals for the final demonstrations, not promised outcomes. Final demonstrations will reflect validated hardware capabilities.</p>
-          
-          <p class="attribution">Metal2Humanoid syllabus.</p>
-        </div>
-      </li>
-    </ol>
-    <div class="gallery-block" id="gallery">
-      <h3>Simulation and render gallery</h3>
-      <p>Clips from the training scaffold the course assignments build on, rendered in MuJoCo, plus renders of the open hardware design. Everything here is simulation or CAD; no hardware result is implied.</p>
-      <ul class="gallery">
-        <li class="gallery-item">
-          <figure>
-            <video class="gallery-media" controls muted loop playsinline preload="none" poster="assets/img/montage-4-poster.jpg" width="1024" height="700" aria-label="Two-by-two grid of four simulated humanoids walking in MuJoCo.">
-        <source src="assets/video/montage-4.mp4" type="video/mp4">
-        <a href="assets/video/montage-4.mp4">Download the video</a>
-      </video>
-            <figcaption>
-              <span class="gallery-title">Four open robots, one scaffold</span> <span class="status status-tag">Simulation</span>
-              <span class="gallery-caption">Walking policies trained with the same PPO pipeline on four open embodiments: Berkeley Humanoid Lite (top left), Asimov v0 legs (top right), Roboto Origin (bottom left), and an experimental composite of Asimov legs with the BHL torso (bottom right).</span>
-              <span class="attribution">Simulation: Willie McClinton. Models: Berkeley Humanoid Lite (CC BY-SA 4.0), Asimov v0 by Asimov Inc (CERN-OHL-S 2.0), Roboto Origin by RoboParty (GPL-3.0).</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <video class="gallery-media" controls muted loop playsinline preload="none" poster="assets/img/asimov-walk-torques-poster.jpg" width="800" height="600" aria-label="Simulated bipedal legs walking with a torque readout panel in the corner.">
-        <source src="assets/video/asimov-walk-torques.mp4" type="video/mp4">
-        <a href="assets/video/asimov-walk-torques.mp4">Download the video</a>
-      </video>
-            <figcaption>
-              <span class="gallery-title">Watching the motors work</span> <span class="status status-tag">Simulation</span>
-              <span class="gallery-caption">A walking policy on the Asimov v0 legs with every joint&#39;s torque shown as a share of its limit, the kind of readout students use to reason about actuator sizing.</span>
-              <span class="attribution">Simulation: Willie McClinton. Model: Asimov v0 by Asimov Inc (CERN-OHL-S 2.0).</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <video class="gallery-media" controls muted loop playsinline preload="none" poster="assets/img/bhl-noarms-walk-poster.jpg" width="640" height="438" aria-label="Simulated Berkeley Humanoid Lite without arms walking on a checkered floor.">
-        <source src="assets/video/bhl-noarms-walk.mp4" type="video/mp4">
-        <a href="assets/video/bhl-noarms-walk.mp4">Download the video</a>
-      </video>
-            <figcaption>
-              <span class="gallery-title">Lower body first</span> <span class="status status-tag">Simulation</span>
-              <span class="gallery-caption">The Week 3 build order in simulation: the Berkeley Humanoid Lite legs and torso walking before the arms are added.</span>
-              <span class="attribution">Simulation: Willie McClinton. Model: Berkeley Humanoid Lite (CC BY-SA 4.0).</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <video class="gallery-media" controls muted loop playsinline preload="none" poster="assets/img/atom01-walk-poster.jpg" width="640" height="438" aria-label="Simulated Roboto Origin humanoid walking on a checkered floor.">
-        <source src="assets/video/atom01-walk.mp4" type="video/mp4">
-        <a href="assets/video/atom01-walk.mp4">Download the video</a>
-      </video>
-            <figcaption>
-              <span class="gallery-title">Roboto Origin walking</span> <span class="status status-tag">Simulation</span>
-              <span class="gallery-caption">The same training code on RoboParty&#39;s open-source Roboto Origin, a larger humanoid, to check that the scaffold is not tied to one robot.</span>
-              <span class="attribution">Simulation: Willie McClinton. Model: Roboto Origin by RoboParty (GPL-3.0).</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <video class="gallery-media" controls muted loop playsinline preload="none" poster="assets/img/frankenstein-v1-walk-poster.jpg" width="640" height="438" aria-label="Simulated composite humanoid walking on a checkered floor.">
-        <source src="assets/video/frankenstein-v1-walk.mp4" type="video/mp4">
-        <a href="assets/video/frankenstein-v1-walk.mp4">Download the video</a>
-      </video>
-            <figcaption>
-              <span class="gallery-title">An experimental composite</span> <span class="status status-tag">Simulation</span>
-              <span class="gallery-caption">Asimov v0 legs carrying the Berkeley Humanoid Lite torso and arms. The course repository mixes open designs to test how far one scaffold generalizes.</span>
-              <span class="attribution">Simulation: Willie McClinton. Models: Asimov v0 (CERN-OHL-S 2.0), Berkeley Humanoid Lite (CC BY-SA 4.0).</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <img class="gallery-media" src="assets/img/renders/bhl-lower-body.jpg" alt="Render of the Berkeley Humanoid Lite lower body: two legs and a pelvis frame." width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>
-              <span class="gallery-title">Lower-body assembly</span> <span class="status status-tag">Render</span>
-              <span class="gallery-caption">Legs and pelvis of the Berkeley Humanoid Lite design: the kind of subsystem assembly teams take on in Week 2.</span>
-              <span class="attribution">Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <img class="gallery-media" src="assets/img/renders/actuator-exploded-wide.jpg" alt="Exploded render of a cycloidal actuator with parts spaced along its axis." width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>
-              <span class="gallery-title">Inside the actuator</span> <span class="status status-tag">Render</span>
-              <span class="gallery-caption">Exploded view of the printed 6512 cycloidal actuator used at the hips and knees: housings, motor, shafts, cycloidal disk, and output.</span>
-              <span class="attribution">Render by the course team from the published part files. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span>
-            </figcaption>
-          </figure>
-        </li>
-<li class="gallery-item">
-          <figure>
-            <img class="gallery-media" src="assets/img/renders/bhl-humanoid-front-wide.jpg" alt="Front render of the complete Berkeley Humanoid Lite robot." width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>
-              <span class="gallery-title">The full humanoid</span> <span class="status status-tag">Render</span>
-              <span class="gallery-caption">Front view of the complete Berkeley Humanoid Lite design, the Week 1 actuator and introductory platform.</span>
-              <span class="attribution">Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
+  </section>
+    <section class="course-panel resource-view" id="materials" aria-labelledby="materials-title">
+    <header class="resource-heading"><h1 id="materials-title" tabindex="-1">Notes &amp; code</h1>
+      <nav class="course-links guide-links" aria-label="Related course resources"><a href="#progress">Builds &amp; demos</a></nav>
+    </header>
+    <p class="resource-intro">Start with the lesson notes or open a student notebook. The January course plan gives the dates, lab milestones, and Demo Day handoff.</p>
+    <div class="resource-groups"><section class="resource-group"><h2>Course notes and code</h2><ul><li><a href="https://github.com/hbrnetwork/metal2humanoid/tree/main/material/notes" rel="noopener">Lesson notes by topic</a><p>Read about hardware, kinematics, planning, robot learning, and control.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid" rel="noopener">Metal2Humanoid course repository</a><p>Source code, robot models, and teaching materials from the course team and HBRN contributors.</p></li>
+<li><a href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf" download>MIT IAP 2027 course plan (PDF)</a><p>The January schedule, individual and team work, and what to bring to Demo Day.</p></li></ul></section><section class="resource-group"><h2>Student notebooks</h2><ul><li><a href="https://github.com/hbrnetwork/metal2humanoid#quick-start-simulation-only" rel="noopener">Set up the simulation notebooks</a><p>Install the Python environment and open the exercises in JupyterLab.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb" rel="noopener">Week 1 · Model a motor and control one joint</a><p>Plot a torque–speed curve using the example motor’s parameters. Use the course actuator specification for the physical build.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw2_limb_kinematics.ipynb" rel="noopener">Week 2 · Test limb kinematics</a><p>Predict where a model limb will reach, then compare the predicted and simulated positions.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw3_locomotion_policy.ipynb" rel="noopener">Week 3 · Evaluate a locomotion policy</a><p>Run a reference policy in simulation and test how changes in the simulated robot affect its performance.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw4_skill_sequencing.ipynb" rel="noopener">Week 4 · Sequence robot skills</a><p>Plan a sequence of skills, inspect the execution trace, and compare outcomes across trials.</p></li></ul></section><section class="resource-group"><h2>Simulation tools</h2><ul><li><a href="https://github.com/hbrnetwork/metal2humanoid/tree/main/embodiments" rel="noopener">Robot models for simulation</a><p>Inspect the MuJoCo robot descriptions, model credits, and viewing instructions.</p></li>
+<li><a href="https://github.com/hbrnetwork/metal2humanoid/tree/main/projects/standwalk" rel="noopener">Train and evaluate standing and walking policies</a><p>Use a pretrained checkpoint, evaluate a command, or add another robot model.</p></li></ul></section><section class="resource-group"><h2>Berkeley Humanoid Lite hardware references</h2><ul><li><a href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/building-the-actuator" rel="noopener">Build the Berkeley actuator</a><p class="credit">Berkeley Humanoid Lite project documentation</p></li>
+<li><a href="https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/materials-and-parts-bom" rel="noopener">Berkeley materials and parts list</a><p class="credit">Berkeley Humanoid Lite project documentation</p></li>
+<li><a href="https://berkeley-humanoid-lite.gitbook.io/docs/releases" rel="noopener">Berkeley CAD and 3D-print files</a><p class="credit">Hybrid Robotics, UC Berkeley. Hardware files licensed under CC BY-SA 4.0.</p></li></ul></section></div>
+    <aside class="course-platform" aria-labelledby="platform-title">
+      <div><h2 id="platform-title">Berkeley Humanoid Lite reference model</h2><p>The Hybrid Robotics group at UC Berkeley publishes this humanoid’s mechanical design and software. The course uses the model for simulation and comparison. The January actuator has its own design. The team is considering a Berkeley-based humanoid or Metal2Humanoid itself for Week 1. The custom humanoid CAD and course kit bill of materials are still in preparation.</p><div class="course-links"><a href="https://lite.berkeley-humanoid.org/" rel="noopener">Berkeley project</a>
+<a href="https://berkeley-humanoid-lite.gitbook.io/docs" rel="noopener">Build documentation</a>
+<a href="https://github.com/HybridRobotics/Berkeley-Humanoid-Lite" rel="noopener">Berkeley software (MIT License)</a>
+<a href="https://arxiv.org/abs/2504.17249" rel="noopener">Read the research paper</a></div></div>
+      <figure><video class="resource-media" width="960" height="720" controls playsinline preload="none" poster="assets/img/bhl-turntable-poster.jpg" aria-label="The Berkeley Humanoid Lite reference model rotates through a full turn.">
+      <source src="assets/video/bhl-turntable.mp4" type="video/mp4"><a href="assets/video/bhl-turntable.mp4">Download the video</a></video><figcaption>Rotating view of the Berkeley Humanoid Lite reference model. Rendered from the published robot description by the course team. Model by Hybrid Robotics, UC Berkeley, CC BY-SA 4.0.</figcaption></figure>
+    </aside>
+  </section>
+    <section class="course-panel resource-view" id="progress" aria-labelledby="progress-title">
+    <header class="resource-heading"><h1 id="progress-title" tabindex="-1">Builds &amp; demos</h1>
+      <nav class="course-links guide-links" aria-label="Related course resources"><a href="#materials">Notes &amp; code</a></nav>
+    </header>
+    <p class="resource-intro">Follow the physical pilot build, compare walking policies in simulation, and see what the team is preparing for January.</p>
+    <div class="progress-posts"><article id="um-pilot-legs">
+      <div><p class="course-eyebrow">In progress · Hardware · Reported October 2026</p>
+      <h2>Miami pilot build</h2><p>University of Miami students Ahmed and Zara assembled Berkeley Humanoid Lite legs under Willie McClinton’s supervision. In October 2026 the organizers reported that the prototype could stand. Walking was still in development.</p>
+      <p>This pilot predates the January offering.</p><p class="credit">University of Miami pilot, supervised by Willie McClinton.</p></div>
+      </article>
+<article id="sim-bhl-walk">
+      <div><p class="course-eyebrow">Demonstrated · Simulation · October 2026</p>
+      <h2>Berkeley Humanoid Lite walks in MuJoCo</h2><p>Watch the full robot follow a forward velocity command. The trained policy sends joint-position targets to the simulated controller 50 times per second.</p>
+      <p class="credit">Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</p></div>
+      <video class="resource-media" width="640" height="438" controls playsinline preload="none" poster="assets/img/bhl-walk-poster.jpg" aria-label="Simulated Berkeley Humanoid Lite walking forward on a checkered floor in MuJoCo.">
+      <source src="assets/video/bhl-walk.mp4" type="video/mp4"><a href="assets/video/bhl-walk.mp4">Download the video</a></video></article>
+<article id="sim-bhl-stand">
+      <div><p class="course-eyebrow">Demonstrated · Simulation · October 2026</p>
+      <h2>Standing balance in MuJoCo</h2><p>The Berkeley Humanoid Lite standing policy uses the robot’s orientation relative to gravity, angular velocity, joint positions and speeds, and its previous action. The simulation shows how these signals feed back into the controller.</p>
+      <p class="credit">Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</p></div>
+      <video class="resource-media" width="640" height="438" controls playsinline preload="none" poster="assets/img/bhl-stand-poster.jpg" aria-label="Simulated Berkeley Humanoid Lite standing upright on a checkered floor in MuJoCo.">
+      <source src="assets/video/bhl-stand.mp4" type="video/mp4"><a href="assets/video/bhl-stand.mp4">Download the video</a></video></article>
+<article id="metal2humanoid-robot">
+      <div><p class="course-eyebrow">In progress · Hardware design · Design in progress, November 2026</p>
+      <h2>Metal2Humanoid design in progress</h2><p>The hardware team is developing the shared humanoid and finalizing actuator interfaces. Its CAD and course kit bill of materials are in preparation. The January teams aim to bring the limbs and torso together on January 15.</p>
+      <p class="credit">Homebrew Robotics Network hardware contributors and the course team.</p></div>
+      <img class="resource-media" src="assets/img/v1-silhouette.svg" alt="Metal2Humanoid design placeholder, a humanoid silhouette with a question mark." width="480" height="320" loading="lazy" decoding="async"></article>
+<article id="kit-prep">
+      <div><p class="course-eyebrow">Goal · November–December 2026</p>
+      <h2>Preparing the actuator benches</h2><p>The team is preparing 20 individual build kits, shared tests, spare components, and a mechanism for checking coordinated motion. Each student will record an actuator test against the course specification. Staff and volunteers will use qualifying actuators in the build.</p>
+      <p class="credit">Metal2Humanoid course team.</p></div>
+      </article>
+<article id="stretch-goals">
+      <div><p class="course-eyebrow">Goal · IAP 2027</p>
+      <h2>January 29 Demo Day</h2><p>Each team will present a skill or build result from hardware or simulation. An annotated recording and supporting notebook or log will let visitors check the result at a specific moment. Live hardware demonstrations depend on the robot’s readiness.</p>
+      <p class="credit">Metal2Humanoid course team.</p></div>
+      </article></div>
+    <section id="gallery"><h2>Simulation clips and design references</h2><p>Compare walking policies across different robot models, then inspect the Berkeley Humanoid Lite reference design.</p>
+      <div class="evidence-gallery"><figure><video class="resource-media" width="1024" height="700" controls playsinline preload="none" poster="assets/img/montage-4-poster.jpg" aria-label="Two-by-two grid of four simulated humanoids walking in MuJoCo.">
+      <source src="assets/video/montage-4.mp4" type="video/mp4"><a href="assets/video/montage-4.mp4">Download the video</a></video>
+        <figcaption><span class="evidence-type">Simulation</span><strong>Four open robots, one scaffold</strong> The same learning method on four models. Clockwise from top left are Berkeley Humanoid Lite, Asimov v0 legs, the Asimov and Roboto Origin composite, and Roboto Origin.<span class="credit">Simulation: Willie McClinton. Models: Berkeley Humanoid Lite (CC BY-SA 4.0), Asimov v0 by Asimov Inc (CERN-OHL-S 2.0), Roboto Origin by RoboParty (GPL-3.0).</span></figcaption></figure>
+<figure><video class="resource-media" width="800" height="600" controls playsinline preload="none" poster="assets/img/asimov-walk-torques-poster.jpg" aria-label="Simulated bipedal legs walking with a torque readout panel in the corner.">
+      <source src="assets/video/asimov-walk-torques.mp4" type="video/mp4"><a href="assets/video/asimov-walk-torques.mp4">Download the video</a></video>
+        <figcaption><span class="evidence-type">Simulation</span><strong>Watching the motors work</strong> A walking policy on the Asimov v0 legs with every joint&#39;s torque shown as a share of its limit, the kind of readout students use to reason about actuator sizing.<span class="credit">Simulation: Willie McClinton. Model: Asimov v0 by Asimov Inc (CERN-OHL-S 2.0).</span></figcaption></figure>
+<figure><video class="resource-media" width="640" height="438" controls playsinline preload="none" poster="assets/img/bhl-noarms-walk-poster.jpg" aria-label="Simulated Berkeley Humanoid Lite without arms walking on a checkered floor.">
+      <source src="assets/video/bhl-noarms-walk.mp4" type="video/mp4"><a href="assets/video/bhl-noarms-walk.mp4">Download the video</a></video>
+        <figcaption><span class="evidence-type">Simulation</span><strong>Walking with the arms removed</strong> Walking simulation with the arms removed from the Berkeley Humanoid Lite model. Compare the motion of the torso with the full-model walking clip.<span class="credit">Simulation and video by Willie McClinton. Model by Hybrid Robotics, UC Berkeley, CC BY-SA 4.0.</span></figcaption></figure>
+<figure><video class="resource-media" width="640" height="438" controls playsinline preload="none" poster="assets/img/atom01-walk-poster.jpg" aria-label="Simulated Roboto Origin humanoid walking on a checkered floor.">
+      <source src="assets/video/atom01-walk.mp4" type="video/mp4"><a href="assets/video/atom01-walk.mp4">Download the video</a></video>
+        <figcaption><span class="evidence-type">Simulation</span><strong>Roboto Origin walking</strong> The same training code on RoboParty&#39;s open-source Roboto Origin, a larger humanoid, to check that the scaffold is not tied to one robot.<span class="credit">Simulation: Willie McClinton. Model: Roboto Origin by RoboParty (GPL-3.0).</span></figcaption></figure>
+<figure><video class="resource-media" width="640" height="438" controls playsinline preload="none" poster="assets/img/frankenstein-v1-walk-poster.jpg" aria-label="Simulated composite humanoid walking on a checkered floor.">
+      <source src="assets/video/frankenstein-v1-walk.mp4" type="video/mp4"><a href="assets/video/frankenstein-v1-walk.mp4">Download the video</a></video>
+        <figcaption><span class="evidence-type">Simulation</span><strong>An experimental composite</strong> The Frankenstein v1 simulation combines Asimov legs with a Roboto Origin (Atom01) torso and arms. The course team tested the same walking-policy software on this composite.<span class="credit">Simulation and video by Willie McClinton. Asimov v0 legs by Asimov Inc (CERN-OHL-S 2.0). Roboto Origin torso and arms by RoboParty (GPL-3.0).</span></figcaption></figure>
+<figure><img class="resource-media" src="assets/img/renders/bhl-lower-body.jpg" alt="Render of the Berkeley Humanoid Lite lower body: two legs and a pelvis frame." width="960" height="640" loading="lazy" decoding="async">
+        <figcaption><span class="evidence-type">Render</span><strong>Berkeley lower body</strong> Legs and pelvis of the Berkeley Humanoid Lite reference model.<span class="credit">Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span></figcaption></figure>
+<figure><img class="resource-media" src="assets/img/renders/actuator-exploded-wide.jpg" alt="Parts of Berkeley’s 6512 reference actuator arranged along its shaft axis." width="960" height="640" loading="lazy" decoding="async">
+        <figcaption><span class="evidence-type">Render</span><strong>Berkeley 6512 actuator</strong> Exploded render of the Berkeley Humanoid Lite 6512 actuator. From this angle you can see the housing, motor, shafts, cycloidal disk, and output.<span class="credit">Render by the course team from the published part files. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span></figcaption></figure>
+<figure><img class="resource-media" src="assets/img/renders/bhl-humanoid-front-wide.jpg" alt="Front render of the complete Berkeley Humanoid Lite robot." width="960" height="640" loading="lazy" decoding="async">
+        <figcaption><span class="evidence-type">Render</span><strong>Berkeley Humanoid Lite</strong> Front view of the published Berkeley Humanoid Lite reference design.<span class="credit">Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.</span></figcaption></figure></div></section>
+  </section>
+    <section class="team-section" id="team" aria-labelledby="team-title">
+    <h2 id="team-title">Course team</h2>
+    <p class="team-intro">The course instructors and members of the Homebrew Robotics Network develop Metal2Humanoid together.</p>
+    <ul class="team-roster"><li>
+    <img class="team-portrait" src="assets/img/people/ben-zandonati.jpg" width="60" height="60" loading="lazy" decoding="async" alt="">
+    <strong class="team-name">Ben Zandonati</strong>
+    <span class="team-role">Co-instructor · Curriculum and instruction</span>
+    <span class="team-affiliation">MIT EECS</span>
+    <div class="team-profile-links"><a href="https://benzandonati.co.uk/" rel="noopener" aria-label="Ben Zandonati · Website">Website</a></div>
+  </li>
+<li>
+    <img class="team-portrait" src="assets/img/people/willie-mcclinton.jpg" width="60" height="60" loading="lazy" decoding="async" alt="">
+    <strong class="team-name">Willie McClinton</strong>
+    <span class="team-role">Co-instructor · IAP proposer</span>
+    <span class="team-affiliation">Visiting faculty, University of Miami · MIT alumnus</span>
+    <div class="team-profile-links"><a href="https://wmcclinton.github.io/" rel="noopener" aria-label="Willie McClinton · Website">Website</a> <a href="https://github.com/wmcclinton" rel="noopener" aria-label="Willie McClinton · GitHub">GitHub</a> <a href="https://www.linkedin.com/in/wbm3/" rel="noopener" aria-label="Willie McClinton · LinkedIn">LinkedIn</a></div>
+  </li>
+<li>
+    <span class="team-portrait team-initials" aria-hidden="true">JK</span>
+    <strong class="team-name">James Kim</strong>
+    <span class="team-role">Co-instructor · Hardware design</span>
+    <span class="team-affiliation">Robotics consultant · Berkeley alumnus</span>
+    <div class="team-profile-links"><a href="https://discord.gg/jGWZzaQwqt" rel="noopener" aria-label="James Kim · HBRN Discord">HBRN Discord</a></div>
+  </li>
+<li>
+    <img class="team-portrait" src="assets/img/people/seth-robles.jpg" width="60" height="60" loading="lazy" decoding="async" alt="">
+    <strong class="team-name">Seth Robles</strong>
+    <span class="team-role">Co-instructor · Lab teaching</span>
+    <span class="team-affiliation">MIT</span>
+    <div class="team-profile-links"><a href="https://engineering.mit.edu/people/seth-robles" rel="noopener" aria-label="Seth Robles · MIT profile">MIT profile</a></div>
+  </li>
+<li>
+    <img class="team-portrait" src="assets/img/people/rob-britton.jpg" width="60" height="60" loading="lazy" decoding="async" alt="">
+    <strong class="team-name">Rob Britton</strong>
+    <span class="team-role">HBRN contributor</span>
+    <span class="team-affiliation">Fractional CTO · Founder and CEO, Sovernus</span>
+    <div class="team-profile-links"><a href="https://www.linkedin.com/in/rob-britton-013856141/" rel="noopener" aria-label="Rob Britton · LinkedIn">LinkedIn</a></div>
+  </li>
+<li>
+    <img class="team-portrait" src="assets/img/people/tomas-lozano-perez.jpg" width="60" height="60" loading="lazy" decoding="async" alt="">
+    <strong class="team-name">Tomás Lozano-Pérez</strong>
+    <span class="team-role">Faculty sponsor · MIT IAP</span>
+    <span class="team-affiliation">MIT EECS</span>
+    <div class="team-profile-links"><a href="https://people.csail.mit.edu/tlp/" rel="noopener" aria-label="Tomás Lozano-Pérez · Website">Website</a></div>
+  </li></ul>
+  </section>
   </div>
-</section>
-<section class="section" id="hbrn" aria-labelledby="hbrn-title">
-  <div class="wrap">
-    <h2 id="hbrn-title">About the Homebrew Robotics Network</h2>
-    <div class="hbrn">
-      <picture class="hbrn-logo">
-        <source srcset="assets/img/hbrn-logo.webp" type="image/webp">
-        <img src="assets/img/hbrn-logo.png" alt="Homebrew Robotics Network logo: a robot hand raising a mug" width="160" height="160" loading="lazy" decoding="async">
-      </picture>
-      <div>
-        <p>Metal2Humanoid is organized by its instructors together with members of the Homebrew Robotics Network (HBRN), the builder community behind the initiative.</p>
-        <p>The Homebrew Robotics Network is a community of builders working toward open, accessible, reproducible robotics: hardware that can be built from widely available parts, documented well enough for others to repeat, and shared under open licenses. For Metal2Humanoid, HBRN hardware contributors lead the robot design and the Week 1 actuator materials, and the instructors lead the simulation, locomotion, and task weeks.</p>
-        <h3>What comes next</h3>
-        <p>The Metal2Humanoid built in the course, a larger custom humanoid around commercial actuators, is released openly afterwards, together with the lab guides and notebooks, so that other groups can repeat the course. Further out, HBRN is exploring two companion efforts that may extend the materials: OSH Atlas, an atlas of open humanoid projects and resources, and UMOJA, a framework for assessing and comparing open humanoid designs, both possible future extensions for documentation, resource sharing, and benchmarking.</p>
-        <p class="inline-links"><a href="https://hbrnetwork.github.io/" rel="noopener">HBRN website <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://github.com/hbrnetwork" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="section section-contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 id="contact-title">Contact</h2>
-    <p>Questions about the course: <a href="mailto:wbm3@mit.edu?subject=Metal2Humanoid%20(IAP%202027)%20question">Willie McClinton (wbm3@mit.edu)</a>. Applications from current MIT students are open until Friday, December 12, 2026. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Application form <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>.</p>
-    <p>Interested in supporting the course with hardware, tools, or funding? <a href="sponsor.html">See how to sponsor <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-disclaimer">Metal2Humanoid is a proposed non-credit MIT IAP 2027 activity organized by its instructors and the Homebrew Robotics Network. This site is maintained by the course organizers and is not an official MIT publication.</p>
-    <p class="footer-links">
-      <a href="mailto:wbm3@mit.edu">Contact</a>
-      <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">HBRN Discord</a>
-      <a href="https://hbrnetwork.github.io/" rel="noopener">Homebrew Robotics Network</a>
-      <a href="https://github.com/metal2humanoid/metal2humanoid.github.io" rel="noopener">Site source</a>
-    </p>
-    <p class="footer-copy">© 2026 Metal2Humanoid organizers.</p>
+    <section class="course-contact" id="contact" aria-labelledby="course-contact-title">
+    <div class="course-contact-links">
+      <h2 id="course-contact-title">Contact</h2>
+      <button type="button" data-reveal-contact data-local="wbm3" data-domain="mit.edu" data-subject="Metal2Humanoid course inquiry" aria-expanded="false" aria-controls="course-email" hidden>Email course team</button>
+       <span id="course-email" hidden></span>
+       <noscript>For course questions, use the HBRN Discord link.</noscript>
+    </div>
+    <p>Offer a guest talk on applying robotics. <a href="https://discord.gg/jGWZzaQwqt" rel="noopener">Visit the HBRN Discord</a></p>
+    <p>Offer hardware or funding for student builds. <a href="sponsor.html">Sponsorship</a></p>
+  </section>
+    <div class="footer-meta">
+      <p>Metal2Humanoid is an independent community course. The January 2027 offering is part of MIT IAP.</p>
+      <p>© 2026 Metal2Humanoid organizers. <a href="https://hbrnetwork.github.io/" rel="noopener">Homebrew Robotics Network</a> · <a href="https://github.com/metal2humanoid/metal2humanoid.github.io" rel="noopener">Site source</a></p>
+    </div>
   </div>
 </footer>
-<script>
-(function () {
-  var btn = document.querySelector('.nav-toggle'), menu = document.getElementById('site-menu');
-  if (!btn || !menu) return;
-  document.documentElement.classList.add('js');
-  btn.hidden = false;
-  function setOpen(open) { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('is-open', open); }
-  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
-  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
-})();
-</script>
 </body>
 </html>

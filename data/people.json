@@ -1,105 +1,86 @@
 {
-  "_doc": "People entries. 'photo' is a path under assets/img/people/ or null (renders initials). 'links' are verified public pages only. 'showEmail' controls whether the email is rendered; the email itself can stay on record. Community entries use public handles; do not add real names or roles that have not been confirmed by the person. 'handle' is an optional public handle shown after the name.",
-  "teaching": {
-    "title": "MIT team",
-    "people": [
-      {
-        "name": "Ben Zandonati",
-        "affiliation": "MIT EECS",
-        "role": "Co-instructor; curriculum development and robotics instruction",
-        "email": "bzando@mit.edu",
-        "showEmail": true,
-        "photo": "assets/img/people/ben-zandonati.jpg",
-        "links": []
-      },
-      {
-        "name": "Willie McClinton",
-        "affiliation": "Adjunct (Visiting) Faculty, Department of Electrical and Computer Engineering, University of Miami; MIT alumnus (2026)",
-        "role": "Co-instructor; course proposer",
-        "email": "wbm3@mit.edu",
-        "showEmail": true,
-        "photo": "assets/img/people/willie-mcclinton.jpg",
-        "links": [
-          {
-            "label": "Website",
-            "url": "https://wmcclinton.github.io/"
-          },
-          {
-            "label": "GitHub",
-            "url": "https://github.com/wmcclinton"
-          },
-          {
-            "label": "LinkedIn",
-            "url": "https://www.linkedin.com/in/wbm3/"
-          }
-        ]
-      },
-      {
-        "name": "Seth Robles",
-        "affiliation": "MIT",
-        "role": "Co-instructor; laboratory teaching assistant",
-        "email": "sirobles@mit.edu",
-        "showEmail": true,
-        "photo": "assets/img/people/seth-robles.jpg",
-        "links": [
-          {
-            "label": "MIT profile",
-            "url": "https://engineering.mit.edu/people/seth-robles"
-          }
-        ]
-      }
-    ]
-  },
-  "facultySponsor": {
-    "title": "Faculty sponsor",
-    "note": "Faculty sponsorship of the IAP proposal is an academic role, separate from the financial and in-kind support described on the sponsor page.",
-    "people": [
-      {
-        "name": "Tomás Lozano-Pérez",
-        "affiliation": "MIT EECS",
-        "role": "Faculty sponsor",
-        "photo": "assets/img/people/tomas-lozano-perez.jpg",
-        "links": [
-          {
-            "label": "Website",
-            "url": "https://people.csail.mit.edu/tlp/"
-          }
-        ]
-      }
-    ]
-  },
-  "community": {
-    "title": "Community contributors",
-    "intro": "Metal2Humanoid grows out of the Homebrew Robotics Network, whose members contribute hardware design, builds, documentation, testing, and teaching. HBRN hardware contributors lead the robot design and the Week 1 actuator materials.",
-    "people": [
-      {
-        "name": "James Kim",
-        "handle": "@clauses",
-        "affiliation": "Independent robotics consultant; Berkeley alumnus",
-        "role": "Hardware design lead; Week 1 actuator assignment and hands-on lab",
-        "email": "heb3515@gmail.com",
-        "showEmail": false,
-        "photo": null,
-        "links": [
-          {
-            "label": "Discord",
-            "url": "https://discord.gg/jGWZzaQwqt"
-          }
-        ]
-      },
-      {
-        "name": "Rob Britton",
-        "affiliation": "Fractional CTO; Founder and CEO, Sovernus",
-        "role": "Homebrew Robotics Network contributor",
-        "photo": null,
-        "links": [
-          {
-            "label": "LinkedIn",
-            "url": "https://www.linkedin.com/in/rob-britton-013856141/"
-          }
-        ]
-      }
-    ],
-    "join": "Want to contribute? Join the HBRN Discord and introduce yourself."
-  }
+  "title": "Course team",
+  "intro": "The course instructors and members of the Homebrew Robotics Network develop Metal2Humanoid together.",
+  "members": [
+    {
+      "name": "Ben Zandonati",
+      "role": "Co-instructor · Curriculum and instruction",
+      "affiliation": "MIT EECS",
+      "photo": "assets/img/people/ben-zandonati.jpg",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://benzandonati.co.uk/"
+        }
+      ]
+    },
+    {
+      "name": "Willie McClinton",
+      "role": "Co-instructor · IAP proposer",
+      "affiliation": "Visiting faculty, University of Miami · MIT alumnus",
+      "photo": "assets/img/people/willie-mcclinton.jpg",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://wmcclinton.github.io/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wmcclinton"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/wbm3/"
+        }
+      ]
+    },
+    {
+      "name": "James Kim",
+      "role": "Co-instructor · Hardware design",
+      "affiliation": "Robotics consultant · Berkeley alumnus",
+      "photo": null,
+      "links": [
+        {
+          "label": "HBRN Discord",
+          "url": "https://discord.gg/jGWZzaQwqt"
+        }
+      ]
+    },
+    {
+      "name": "Seth Robles",
+      "role": "Co-instructor · Lab teaching",
+      "affiliation": "MIT",
+      "photo": "assets/img/people/seth-robles.jpg",
+      "links": [
+        {
+          "label": "MIT profile",
+          "url": "https://engineering.mit.edu/people/seth-robles"
+        }
+      ]
+    },
+    {
+      "name": "Rob Britton",
+      "role": "HBRN contributor",
+      "affiliation": "Fractional CTO · Founder and CEO, Sovernus",
+      "photo": "assets/img/people/rob-britton.jpg",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/rob-britton-013856141/"
+        }
+      ]
+    },
+    {
+      "name": "Tomás Lozano-Pérez",
+      "role": "Faculty sponsor · MIT IAP",
+      "affiliation": "MIT EECS",
+      "photo": "assets/img/people/tomas-lozano-perez.jpg",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://people.csail.mit.edu/tlp/"
+        }
+      ]
+    }
+  ]
 }

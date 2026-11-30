@@ -1,8 +1,8 @@
 {
-  "_doc": "Site-wide settings. 'basePath' must start with a slash when deploying under a repository subpath (e.g. '/metal2humanoid'); leave it empty for a root deployment. 'contact' is the single place to change who receives course and sponsorship email (name, email, title shown next to the address). 'draft.enabled' adds a visible notice, a noindex/nofollow meta tag, and a robots.txt that disallows crawling; set it to false when the content is final. 'apply' is the application call to action: when enabled (and its deadline has not passed at build time) a banner is shown under the header on every page, an 'Apply' pill in the navigation, and the hero's first button; set enabled to false or let the deadline pass to remove it.",
   "name": "Metal2Humanoid",
-  "tagline": "Building a Humanoid Robot from the Ground Up",
-  "description": "Metal2Humanoid is a proposed non-credit MIT IAP 2027 course: four weeks of integrated lecture-lab sessions in which every student builds an actuator, teams assemble and program a custom humanoid, and the course ends with a public showcase on January 29, 2027.",
+  "version": "0.1.0",
+  "tagline": "Design your actuator, build the humanoid.",
+  "description": "Metal2Humanoid is a hands-on community robotics course covering actuator design, robot assembly, simulation, and policy training. Explore the course or join the January 2027 MIT IAP offering.",
   "siteUrl": "https://metal2humanoid.github.io",
   "basePath": "",
   "nav": [
@@ -11,93 +11,63 @@
       "href": "index.html#overview"
     },
     {
-      "label": "Schedule",
-      "href": "index.html#schedule"
+      "label": "Jan ’27 MIT",
+      "href": "index.html#january"
     },
     {
-      "label": "Materials",
+      "label": "Weekly hours",
+      "href": "index.html#iap-2027-weekly-hours"
+    },
+    {
+      "label": "Notes & code",
       "href": "index.html#materials"
+    },
+    {
+      "label": "Builds & demos",
+      "href": "index.html#progress"
     },
     {
       "label": "Team",
       "href": "index.html#team"
-    },
-    {
-      "label": "Progress",
-      "href": "index.html#progress"
-    },
-    {
-      "label": "Sponsor",
-      "href": "sponsor.html"
-    },
-    {
-      "label": "Apply",
-      "href": "https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform",
-      "cta": true
     }
   ],
   "contact": {
     "course": {
       "name": "Willie McClinton",
-      "email": "wbm3@mit.edu",
-      "title": "co-instructor",
-      "subject": "Metal2Humanoid (IAP 2027) question"
+      "local": "wbm3",
+      "domain": "mit.edu",
+      "subject": "Metal2Humanoid course inquiry"
     },
-    "sponsor": {
-      "name": "Willie McClinton",
-      "email": "wbm3@mit.edu",
-      "title": "co-instructor",
-      "subject": "Metal2Humanoid sponsorship"
-    }
+    "formUrl": null
   },
   "links": {
-    "syllabusPdf": "assets/docs/Metal2Humanoid_IAP_2027_Syllabus.pdf",
     "courseRepo": "https://github.com/hbrnetwork/metal2humanoid",
     "siteSource": "https://github.com/metal2humanoid/metal2humanoid.github.io",
     "discord": "https://discord.gg/jGWZzaQwqt",
     "hbrnSite": "https://hbrnetwork.github.io/",
-    "hbrnGithub": "https://github.com/hbrnetwork"
-  },
-  "status": {
-    "approvalLabel": "Proposed",
-    "approvalNote": "Proposed as a non-credit MIT IAP 2027 activity; approval, meeting times, and rooms are provisional.",
-    "registration": {
-      "open": true,
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform",
-      "label": "Apply to attend",
-      "note": "Applications from current MIT students are open until Friday, December 12, 2026."
-    }
+    "hbrnGithub": "https://github.com/hbrnetwork",
+    "coursePlanPdf": "assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf"
   },
   "hbrn": {
     "name": "Homebrew Robotics Network",
     "short": "HBRN",
     "logo": "assets/img/hbrn-logo.png",
     "logoWebp": "assets/img/hbrn-logo.webp",
-    "relationship": "Metal2Humanoid is organized by its instructors together with members of the Homebrew Robotics Network (HBRN), the builder community behind the initiative.",
-    "blurb": "The Homebrew Robotics Network is a community of builders working toward open, accessible, reproducible robotics: hardware that can be built from widely available parts, documented well enough for others to repeat, and shared under open licenses. For Metal2Humanoid, HBRN hardware contributors lead the robot design and the Week 1 actuator materials, and the instructors lead the simulation, locomotion, and task weeks.",
-    "next": "The Metal2Humanoid built in the course, a larger custom humanoid around commercial actuators, is released openly afterwards, together with the lab guides and notebooks, so that other groups can repeat the course. Further out, HBRN is exploring two companion efforts that may extend the materials: OSH Atlas, an atlas of open humanoid projects and resources, and UMOJA, a framework for assessing and comparing open humanoid designs, both possible future extensions for documentation, resource sharing, and benchmarking."
+    "relationship": "By the course instructors and members of the Homebrew Robotics Network."
   },
   "social": {
     "image": "assets/img/og-image.png",
-    "imageAlt": "Metal2Humanoid: Building a Humanoid Robot from the Ground Up. Motor, Actuator, Motion, Learning, Humanoid."
+    "imageAlt": "Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. The Roboto Origin model walks in a MuJoCo simulation. Students will build a different humanoid design."
   },
   "footer": {
-    "disclaimer": "Metal2Humanoid is a proposed non-credit MIT IAP 2027 activity organized by its instructors and the Homebrew Robotics Network. This site is maintained by the course organizers and is not an official MIT publication.",
+    "disclaimer": "Metal2Humanoid is an independent community course. The January 2027 offering is part of MIT IAP.",
     "copyright": "© 2026 Metal2Humanoid organizers."
-  },
-  "draft": {
-    "enabled": true,
-    "notice": "Updated November 4, 2026. Items marked provisional are being finalized with the course team."
   },
   "apply": {
     "enabled": true,
-    "kicker": "Current MIT students · applications open",
-    "headline": "Apply by Friday, December 12 to take Metal2Humanoid this IAP",
-    "text": "About 20 places in six teams, January 4–29, 2027, non-credit. No prior hardware, control, or machine learning experience is required. The application is a short Google Form.",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform",
-    "buttonLabel": "Apply now",
-    "deadline": "2026-12-12",
-    "deadlineDisplay": "Friday, December 12, 2026",
-    "audience": "current MIT undergraduate and graduate students"
-  }
+    "buttonLabel": "Apply for IAP",
+    "closesAt": "2026-12-13T00:00:00-05:00"
+  },
+  "allowIndexing": false
 }

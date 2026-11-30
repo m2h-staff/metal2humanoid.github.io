@@ -1,21 +1,21 @@
 {
   "_doc": "Progress entries, newest first. 'status' is one of: demonstrated, in-progress, goal. Set 'published' to false to keep a slot in the file without rendering it. 'media' is null or {type: 'video'|'image', src, poster (video), alt, width, height}. Every entry needs a caption-quality 'text' and an 'attribution'. 'gallery.items' are lighter entries for the grid at the end of the section: {title, tag, caption, attribution, media}.",
-  "intro": "What has been built so far, with honest status labels. Entries are added as results are documented; every photo or video carries a caption and attribution. Simulation results are labeled as simulation.",
+  "intro": "Follow the physical pilot build, compare walking policies in simulation, and see what the team is preparing for January.",
   "legend": [
     {
       "status": "demonstrated",
       "label": "Demonstrated",
-      "text": "Shown working, with evidence linked here."
+      "text": "A recorded test or simulation."
     },
     {
       "status": "in-progress",
       "label": "In progress",
-      "text": "Underway; results reported by the team but not yet documented here."
+      "text": "Work under way, with the latest report from its builders."
     },
     {
       "status": "goal",
       "label": "Goal",
-      "text": "Planned or aspirational; not yet started or not guaranteed."
+      "text": "A planned test or milestone."
     }
   ],
   "entries": [
@@ -23,21 +23,22 @@
       "id": "um-pilot-legs",
       "published": true,
       "status": "in-progress",
-      "title": "Pilot build: Berkeley Humanoid Lite legs, standing",
+      "title": "Miami pilot build",
       "dateDisplay": "Reported October 2026",
-      "text": "At the University of Miami, undergraduate students Ahmed and Zara assembled Berkeley Humanoid Lite legs under Willie McClinton’s supervision. The prototype is standing; walking remains under development.",
-      "framing": "Reported pilot status from the course organizers. Photographs and test video will be added once documented.",
+      "text": "University of Miami students Ahmed and Zara assembled Berkeley Humanoid Lite legs under Willie McClinton’s supervision. In October 2026 the organizers reported that the prototype could stand. Walking was still in development.",
+      "framing": "This pilot predates the January offering.",
       "attribution": "University of Miami pilot, supervised by Willie McClinton.",
-      "media": null
+      "media": null,
+      "tag": "Hardware"
     },
     {
       "id": "sim-bhl-walk",
       "published": true,
       "status": "demonstrated",
       "tag": "Simulation",
-      "title": "Simulation: walking policy on the Berkeley Humanoid Lite model",
+      "title": "Berkeley Humanoid Lite walks in MuJoCo",
       "dateDisplay": "October 2026",
-      "text": "A reinforcement-learning walking policy (PPO) trained in MuJoCo on the Berkeley Humanoid Lite model, following a forward velocity command. The policy outputs joint-position targets at 50 Hz to a PD controller, the same interface a real motor driver exposes. Simulation only; no hardware result is implied.",
+      "text": "Watch the full robot follow a forward velocity command. The trained policy sends joint-position targets to the simulated controller 50 times per second.",
       "attribution": "Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.",
       "media": {
         "type": "video",
@@ -53,9 +54,9 @@
       "published": true,
       "status": "demonstrated",
       "tag": "Simulation",
-      "title": "Simulation: standing policy on the Berkeley Humanoid Lite model",
+      "title": "Standing balance in MuJoCo",
       "dateDisplay": "October 2026",
-      "text": "A PPO standing policy trained in MuJoCo on the Berkeley Humanoid Lite model, using only observations a real robot can measure: IMU angular velocity, gravity direction, joint positions and velocities, and the previous action. This is the scaffolded setup the Week 3 assignment builds on. Simulation only.",
+      "text": "The Berkeley Humanoid Lite standing policy uses the robot’s orientation relative to gravity, angular velocity, joint positions and speeds, and its previous action. The simulation shows how these signals feed back into the controller.",
       "attribution": "Simulation and video by Willie McClinton. Robot model: Berkeley Humanoid Lite (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.",
       "media": {
         "type": "video",
@@ -70,25 +71,26 @@
       "id": "metal2humanoid-robot",
       "published": true,
       "status": "in-progress",
-      "title": "The Metal2Humanoid: the course's custom humanoid, design being finalized",
+      "title": "Metal2Humanoid design in progress",
       "dateDisplay": "Design in progress, November 2026",
-      "text": "A larger custom humanoid, provisionally 26 actuated joints (six hip, two waist, two neck, three per leg below the hip, and five per arm), assembled and commissioned by the six student teams in Week 2, with walking targeted by the end of that week. CAD and actuator selection are being finalized now, and a hardware partner can still shape the actuator choice. The silhouette stands in until the design is frozen.",
+      "text": "The hardware team is developing the shared humanoid and finalizing actuator interfaces. Its CAD and course kit bill of materials are in preparation. The January teams aim to bring the limbs and torso together on January 15.",
       "attribution": "Homebrew Robotics Network hardware contributors and the course team.",
       "media": {
         "type": "image",
         "src": "assets/img/v1-silhouette.svg",
-        "alt": "Gray humanoid silhouette with a large question mark: the Metal2Humanoid design is being finalized and has not been published yet.",
+        "alt": "Metal2Humanoid design placeholder, a humanoid silhouette with a question mark.",
         "width": 480,
         "height": 320
-      }
+      },
+      "tag": "Hardware design"
     },
     {
       "id": "kit-prep",
       "published": true,
       "status": "goal",
-      "title": "Before January: the critical path",
+      "title": "Preparing the actuator benches",
       "dateDisplay": "November–December 2026",
-      "text": "Freeze the actuator and humanoid designs and confirm the bill of materials; procure 20 individual actuator kits plus spares; fabricate mechanical parts and prepare electronics, wiring, and firmware; build and validate the Week 1 walking mechanism; prepare and test the humanoid subsystems, power, communications, and walking controllers; prepare notebooks, simulation environments, pretrained checkpoints, and the shared skill interfaces; reserve the lab and the showcase venue; and rehearse every major lab activity.",
+      "text": "The team is preparing 20 individual build kits, shared tests, spare components, and a mechanism for checking coordinated motion. Each student will record an actuator test against the course specification. Staff and volunteers will use qualifying actuators in the build.",
       "attribution": "Metal2Humanoid course team.",
       "media": null
     },
@@ -96,10 +98,10 @@
       "id": "stretch-goals",
       "published": true,
       "status": "goal",
-      "title": "Stretch goals: untethered walking and manipulation",
+      "title": "January 29 Demo Day",
       "dateDisplay": "IAP 2027",
-      "text": "Successful untethered walking and manipulation are stretch goals for the final demonstrations, not promised outcomes. Final demonstrations will reflect validated hardware capabilities.",
-      "attribution": "Metal2Humanoid syllabus.",
+      "text": "Each team will present a skill or build result from hardware or simulation. An annotated recording and supporting notebook or log will let visitors check the result at a specific moment. Live hardware demonstrations depend on the robot’s readiness.",
+      "attribution": "Metal2Humanoid course team.",
       "media": null
     },
     {
@@ -134,13 +136,13 @@
     }
   ],
   "gallery": {
-    "title": "Simulation and render gallery",
-    "intro": "Clips from the training scaffold the course assignments build on, rendered in MuJoCo, plus renders of the open hardware design. Everything here is simulation or CAD; no hardware result is implied.",
+    "title": "Simulation clips and design references",
+    "intro": "Compare walking policies across different robot models, then inspect the Berkeley Humanoid Lite reference design.",
     "items": [
       {
         "title": "Four open robots, one scaffold",
         "tag": "Simulation",
-        "caption": "Walking policies trained with the same PPO pipeline on four open embodiments: Berkeley Humanoid Lite (top left), Asimov v0 legs (top right), Roboto Origin (bottom left), and an experimental composite of Asimov legs with the BHL torso (bottom right).",
+        "caption": "The same learning method on four models. Clockwise from top left are Berkeley Humanoid Lite, Asimov v0 legs, the Asimov and Roboto Origin composite, and Roboto Origin.",
         "attribution": "Simulation: Willie McClinton. Models: Berkeley Humanoid Lite (CC BY-SA 4.0), Asimov v0 by Asimov Inc (CERN-OHL-S 2.0), Roboto Origin by RoboParty (GPL-3.0).",
         "media": {
           "type": "video",
@@ -166,10 +168,10 @@
         }
       },
       {
-        "title": "Lower body first",
+        "title": "Walking with the arms removed",
         "tag": "Simulation",
-        "caption": "The Week 3 build order in simulation: the Berkeley Humanoid Lite legs and torso walking before the arms are added.",
-        "attribution": "Simulation: Willie McClinton. Model: Berkeley Humanoid Lite (CC BY-SA 4.0).",
+        "caption": "Walking simulation with the arms removed from the Berkeley Humanoid Lite model. Compare the motion of the torso with the full-model walking clip.",
+        "attribution": "Simulation and video by Willie McClinton. Model by Hybrid Robotics, UC Berkeley, CC BY-SA 4.0.",
         "media": {
           "type": "video",
           "src": "assets/video/bhl-noarms-walk.mp4",
@@ -196,8 +198,8 @@
       {
         "title": "An experimental composite",
         "tag": "Simulation",
-        "caption": "Asimov v0 legs carrying the Berkeley Humanoid Lite torso and arms. The course repository mixes open designs to test how far one scaffold generalizes.",
-        "attribution": "Simulation: Willie McClinton. Models: Asimov v0 (CERN-OHL-S 2.0), Berkeley Humanoid Lite (CC BY-SA 4.0).",
+        "caption": "The Frankenstein v1 simulation combines Asimov legs with a Roboto Origin (Atom01) torso and arms. The course team tested the same walking-policy software on this composite.",
+        "attribution": "Simulation and video by Willie McClinton. Asimov v0 legs by Asimov Inc (CERN-OHL-S 2.0). Roboto Origin torso and arms by RoboParty (GPL-3.0).",
         "media": {
           "type": "video",
           "src": "assets/video/frankenstein-v1-walk.mp4",
@@ -208,9 +210,9 @@
         }
       },
       {
-        "title": "Lower-body assembly",
+        "title": "Berkeley lower body",
         "tag": "Render",
-        "caption": "Legs and pelvis of the Berkeley Humanoid Lite design: the kind of subsystem assembly teams take on in Week 2.",
+        "caption": "Legs and pelvis of the Berkeley Humanoid Lite reference model.",
         "attribution": "Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.",
         "media": {
           "type": "image",
@@ -221,22 +223,22 @@
         }
       },
       {
-        "title": "Inside the actuator",
+        "title": "Berkeley 6512 actuator",
         "tag": "Render",
-        "caption": "Exploded view of the printed 6512 cycloidal actuator used at the hips and knees: housings, motor, shafts, cycloidal disk, and output.",
+        "caption": "Exploded render of the Berkeley Humanoid Lite 6512 actuator. From this angle you can see the housing, motor, shafts, cycloidal disk, and output.",
         "attribution": "Render by the course team from the published part files. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.",
         "media": {
           "type": "image",
           "src": "assets/img/renders/actuator-exploded-wide.jpg",
-          "alt": "Exploded render of a cycloidal actuator with parts spaced along its axis.",
+          "alt": "Parts of Berkeley’s 6512 reference actuator arranged along its shaft axis.",
           "width": 960,
           "height": 640
         }
       },
       {
-        "title": "The full humanoid",
+        "title": "Berkeley Humanoid Lite",
         "tag": "Render",
-        "caption": "Front view of the complete Berkeley Humanoid Lite design, the Week 1 actuator and introductory platform.",
+        "caption": "Front view of the published Berkeley Humanoid Lite reference design.",
         "attribution": "Render by the course team from the published model. Berkeley Humanoid Lite design (Hybrid Robotics, UC Berkeley), CC BY-SA 4.0.",
         "media": {
           "type": "image",

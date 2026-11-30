@@ -1,359 +1,206 @@
 {
-  "_doc": "Schedule data. Dates are ISO (YYYY-MM-DD) in America/New_York. Each week has an 'element' label, a 'goal', sessions, an 'assignment', and 'milestones'. Session 'type' is 'session' (integrated lecture-lab) or 'showcase'; 'topics' are lecture topics, 'lab' the hands-on activities, 'program' the showcase program. Material values are URLs or null (null renders as 'Coming soon'). Allowed material keys: slides, notes, recording, instructions, code, notebook.",
   "timezone": "America/New_York",
   "meetings": [
     {
-      "kind": "Sessions",
-      "when": "Tuesdays, Thursdays, and Fridays, about 3 hours each",
-      "range": "12 sessions, January 5–29 (days tentative; times to be set)"
+      "kind": "Week 1",
+      "when": "Mon–Fri · 1–4 pm",
+      "optional": "Sat, Jan 9 · Showcase & office hours (optional)"
     },
     {
-      "kind": "Open lab",
-      "when": "Additional supervised lab time as needed",
-      "range": "For assembly, testing, and integration"
+      "kind": "Weeks 2–4",
+      "when": "Tue & Thurs · 1–2:30 pm",
+      "range": "Fri labs, Jan 15 & 22 · 1–4 pm",
+      "optional": "Sat, Jan 23 · Office hours (optional)"
     },
     {
-      "kind": "Showcase",
-      "when": "Friday, January 29, 2027",
-      "range": "Public, invited audience; larger venue to be confirmed"
+      "kind": "Demo Day",
+      "when": "Fri, Jan 29"
     }
   ],
-  "location": "One primary robotics lab for all sessions, to be confirmed.",
-  "hoursNote": "About 36 scheduled hours across 12 sessions, plus open lab time and four weekly assignments.",
-  "provisionalNote": "Days are tentative and clock times are not yet set; the split of topics between sessions is provisional. Each session combines 20–40 minutes of lecture and demonstration, 90–120 minutes of guided hands-on work, and time for testing, debugging, and discussion.",
+  "commitment": "30 hours & Demo Day.",
   "weeks": [
     {
       "number": 1,
-      "element": "Earth",
-      "title": "Motors, gearboxes, and actuators",
-      "dates": "January 4–8",
-      "shortDates": "Jan 4–8",
-      "goal": "Every student builds an actuator, and the class demonstrates coordinated walking motion using student-built actuators.",
+      "title": "Actuator design hackathon",
+      "dates": "January 4–9",
+      "shortDates": "Jan 4–9",
       "sessions": [
         {
+          "date": "2027-01-04",
+          "type": "lecture",
+          "lectureNumber": 1,
+          "time": "1–4 pm",
+          "title": "Orientation (required), hardware introduction and team formation. Metal2Actuator hackathon begins."
+        },
+        {
           "date": "2027-01-05",
+          "type": "lecture",
+          "lectureNumber": 2,
+          "time": "Lecture 1–2 pm, hackathon 2–4 pm",
+          "title": "Motors and actuators lecture."
+        },
+        {
+          "date": "2027-01-06",
           "type": "session",
-          "title": "Motor fundamentals and actuator architecture",
-          "topics": [
-            "BLDC motors: torque, speed, current, and power",
-            "Motor drivers and electrical safety",
-            "Actuator design and mechanical interfaces",
-            "Introduction to the Berkeley Humanoid Lite actuators"
-          ],
-          "lab": [
-            "Inspect actuator components and explore motor characteristics",
-            "Run a Python motor-modeling notebook",
-            "Begin individual actuator assembly"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "time": "1–4 pm",
+          "title": "Open lab for building and testing actuator designs."
         },
         {
           "date": "2027-01-07",
-          "type": "session",
-          "title": "Gearboxes, encoders, and feedback control",
-          "topics": [
-            "Cycloidal gearboxes",
-            "Bearings, shafts, and mechanical tolerances",
-            "Encoders and position sensing",
-            "PID control and calibration"
-          ],
-          "lab": [
-            "Complete individual actuator assembly; install prepared electronics and wiring",
-            "Inspect mechanical alignment",
-            "Calibrate and test actuators; implement basic position control"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 3,
+          "time": "Lecture 1–2 pm, open lab 2–4 pm",
+          "title": "Actuators and humanoids lecture, then open lab."
         },
         {
           "date": "2027-01-08",
+          "type": "lab",
+          "labNumber": 1,
+          "time": "1–4 pm",
+          "title": "Final day of hackathon. Actuators tested to meet spec go into the humanoid build."
+        },
+        {
+          "date": "2027-01-09",
           "type": "session",
-          "title": "Actuator control and walking demonstration",
-          "topics": [
-            "Coordinated joint motion and joint synchronization",
-            "Trajectory generation",
-            "Basic gait patterns"
-          ],
-          "lab": [
-            "Finish actuator testing and measure actuator performance",
-            "Integrate selected student-built actuators into a prepared BHL-like walking mechanism",
-            "Execute coordinated joint trajectories and demonstrate walking motion"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "time": null,
+          "optional": true,
+          "title": "Showcase & office hours (optional)."
         }
       ],
       "assignment": {
-        "title": "Model a motor and plot its torque–speed curve",
+        "title": "Model a motor's torque–speed curve.",
+        "notebookLabel": "Motor control notebook",
         "materials": {
-          "notebook": null
+          "notebook": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb"
         }
       },
       "milestones": [
-        "20 student-built actuators",
-        "One walking demonstration using student-built actuators"
+        "Every student tests a modified actuator against the shared specification and measures the improvements they chose to explore.",
+        "Staff and volunteers demonstrate coordinated motion on a prepared mechanism by Saturday."
       ]
     },
     {
       "number": 2,
-      "element": "Water",
-      "title": "Kinematics, dynamics, and humanoid assembly",
+      "title": "Humanoid assembly",
       "dates": "January 11–15",
       "shortDates": "Jan 11–15",
-      "goal": "Assemble and commission the full Metal2Humanoid, targeting walking by Friday. Remaining walking validation may extend into Week 3.",
       "sessions": [
         {
           "date": "2027-01-12",
-          "type": "session",
-          "title": "Robot modeling, kinematics, and assembly",
-          "topics": [
-            "Degrees of freedom and joint configurations",
-            "Forward and inverse kinematics; coordinate frames",
-            "URDF and robot modeling",
-            "Humanoid mechanical architecture"
-          ],
-          "lab": [
-            "Explore the robot simulation and URDF",
-            "Begin assembly of assigned subsystems: left leg, right leg, left arm, right arm, torso, and system integration",
-            "Install actuators, brackets, and links; inspect alignment and joint limits against the CAD"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 4,
+          "time": "1–2:30 pm",
+          "title": "Robot motion in simulation."
         },
         {
           "date": "2027-01-14",
-          "type": "session",
-          "title": "Dynamics, balance, and robot commissioning",
-          "topics": [
-            "Robot dynamics; center of mass and stability",
-            "Joint-level feedback control and trajectory generation",
-            "Walking controllers",
-            "Power, communications, and safety"
-          ],
-          "lab": [
-            "Continue mechanical assembly; connect prepared wiring and communication interfaces",
-            "Verify joint IDs and configurations; test joints and limbs independently",
-            "Perform supported-motion tests and load pretrained controllers"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 5,
+          "time": "1–2:30 pm",
+          "title": "How joint angles determine where a robot’s foot lands."
         },
         {
           "date": "2027-01-15",
-          "type": "session",
-          "title": "Whole-body integration and walking",
-          "topics": [
-            "Whole-body coordination; balance and locomotion control",
-            "Sim-to-real differences",
-            "Debugging mechanical and control failures"
-          ],
-          "lab": [
-            "Complete humanoid integration; validate joint configurations and communication",
-            "Supported standing and walking tests; supervised walking attempts",
-            "Record and resolve integration issues"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lab",
+          "labNumber": 2,
+          "time": "1–4 pm",
+          "title": "Teams bring the arms, legs and torso together on the shared humanoid."
         }
       ],
       "assignment": {
-        "title": "Implement forward and inverse kinematics and basic end-effector motion",
+        "title": "Use forward and inverse kinematics to move the end of a simulated limb.",
+        "notebookLabel": "Kinematics notebook",
         "materials": {
-          "notebook": null
+          "notebook": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw2_limb_kinematics.ipynb"
         }
       },
       "milestones": [
-        "One assembled Metal2Humanoid with subsystem and safety checks complete",
-        "Supported standing and walking tests; walking demonstration targeted by the end of the week (validation may continue into Week 3)"
+        "Aim for one physically integrated Metal2Humanoid. If integration needs more time, each team documents its subsystem test and the remaining interface issue."
       ]
     },
     {
       "number": 3,
-      "element": "Fire",
       "title": "Robot learning and skills",
-      "dates": "January 18–22",
-      "shortDates": "Jan 18–22",
-      "goal": "Develop robot skills in simulation and deploy them to the humanoids where feasible. Skills work starts on schedule even if hardware debugging continues.",
+      "dates": "January 18–23",
+      "shortDates": "Jan 18–23",
       "sessions": [
         {
           "date": "2027-01-19",
-          "type": "session",
-          "title": "Reinforcement learning and locomotion",
-          "topics": [
-            "Markov decision processes; reinforcement learning and PPO",
-            "Reward design and locomotion training",
-            "Policy evaluation"
-          ],
-          "lab": [
-            "Run humanoid locomotion simulations and evaluate pretrained walking policies",
-            "Modify rewards and controller parameters; train or fine-tune a policy",
-            "Compare simulated and physical performance; continue walking validation if needed"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 6,
+          "time": "1–2:30 pm",
+          "title": "How robots learn movements in simulation."
         },
         {
           "date": "2027-01-21",
-          "type": "session",
-          "title": "Imitation learning and sim-to-real",
-          "topics": [
-            "Behavior cloning and demonstration datasets",
-            "Diffusion policies and vision-language-action models",
-            "Domain randomization and sim-to-real transfer"
-          ],
-          "lab": [
-            "Collect or inspect demonstration data; train or adapt a simple imitation-learning policy",
-            "Test skills in simulation; deploy selected behaviors to hardware where feasible",
-            "Compare learned and programmed behaviors"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 7,
+          "time": "1–2:30 pm",
+          "title": "Sim2Sim2Real: Moving a skill from simulation to hardware."
         },
         {
           "date": "2027-01-22",
+          "type": "lab",
+          "labNumber": 3,
+          "time": "1–4 pm",
+          "title": "Train and test robot skills in teams."
+        },
+        {
+          "date": "2027-01-23",
           "type": "session",
-          "title": "Robot skills development",
-          "topics": [
-            "Skill interfaces; preconditions and termination conditions",
-            "Success and failure detection; execution monitoring",
-            "Reusable robot behaviors"
-          ],
-          "lab": [
-            "Each team develops a skill, such as balancing, walking to a target, turning, reaching, gestures, simple manipulation, or recovery",
-            "Test in simulation and deploy feasible skills to hardware; evaluate reliability",
-            "Integrate skills into a shared library and select showcase demonstrations"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "time": null,
+          "optional": true,
+          "title": "Office hours (optional)."
         }
       ],
       "assignment": {
-        "title": "Train or fine-tune a locomotion policy and evaluate its performance",
+        "title": "Train or fine-tune a policy and evaluate its performance in simulation.",
+        "notebookLabel": "Locomotion policy notebook",
         "materials": {
-          "notebook": null
+          "notebook": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw3_locomotion_policy.ipynb"
         }
       },
       "milestones": [
-        "Walking validated or actively refined",
-        "Six team-developed skills, with initial deployment to hardware and a shared skill library"
+        "Each team tests a skill and records its first Demo Day backup with a supporting notebook or log."
       ]
     },
     {
       "number": 4,
-      "element": "Air",
-      "title": "Planning, integration, and showcase",
+      "title": "Demo Day",
       "dates": "January 25–29",
       "shortDates": "Jan 25–29",
-      "goal": "Combine skills into coordinated behaviors and demonstrate the two humanoids at a public event.",
       "sessions": [
         {
           "date": "2027-01-26",
-          "type": "session",
-          "title": "Robot skills and task planning",
-          "topics": [
-            "Hierarchical robot control; predicates and abstract states",
-            "Preconditions, effects, and symbolic planning",
-            "Skill sequencing and task and motion planning"
-          ],
-          "lab": [
-            "Implement a basic task planner; define skill preconditions and effects",
-            "Sequence multiple skills; test execution and recovery",
-            "Connect planners to the shared skill library"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 8,
+          "time": "1–2:30 pm",
+          "title": "Humanoid robots in real-world applications."
         },
         {
           "date": "2027-01-28",
-          "type": "session",
-          "title": "Task and motion planning and final integration",
-          "topics": [
-            "Geometric constraints and motion planning",
-            "Bilevel planning and learned skill integration",
-            "Robust execution"
-          ],
-          "lab": [
-            "Integrate team-developed skills and test complete demonstrations",
-            "Validate hardware and software interfaces; complete safety checks",
-            "Rehearse presentations and prepare backup demonstrations"
-          ],
-          "materials": {
-            "slides": null,
-            "notes": null,
-            "instructions": null,
-            "code": null
-          }
+          "type": "lecture",
+          "lectureNumber": 9,
+          "time": "1–2:30 pm",
+          "title": "Final class and guest lectures."
         },
         {
           "date": "2027-01-29",
           "type": "showcase",
-          "title": "Metal2Humanoid public showcase",
-          "topics": [],
-          "program": [
-            "Introduction to Metal2Humanoid and the student-built actuators",
-            "Berkeley Humanoid Lite walking and skills demonstration",
-            "Metal2Humanoid walking and skills demonstration",
-            "Six team presentations: contribution, hardware or software developed, live or recorded demonstration, results and lessons learned",
-            "Interactive demonstrations where safe; closing discussion and networking"
-          ],
-          "note": "Held in a larger venue with an invited audience. Live demonstrations depend on robot readiness and safety approval; recorded and simulation backups are prepared.",
-          "materials": {
-            "slides": null,
-            "recording": null
-          }
+          "labNumber": 4,
+          "time": null,
+          "title": "Demo day. Show off the hardware you built and what the robot can do!"
         }
       ],
       "assignment": {
-        "title": "Implement skill sequencing or a simple task-and-motion planner",
+        "title": "Explore how a sequence of robot skills completes a task in simulation.",
+        "notebookLabel": "Skill sequencing notebook",
         "materials": {
-          "notebook": null
+          "notebook": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw4_skill_sequencing.ipynb"
         }
       },
       "milestones": [
-        "Two humanoid platforms demonstrated",
-        "Integrated robot skills and planning; six team presentations",
-        "One public showcase on January 29"
+        "Each team shares its result and hands over an annotated recording with a supporting notebook or log."
       ]
     }
   ]
